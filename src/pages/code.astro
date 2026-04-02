@@ -1,0 +1,180 @@
+---
+import Base from '../layouts/Base.astro';
+---
+<Base title="Use It">
+  <div class="page">
+    <div class="page-header">
+      <p class="kicker">Integration</p>
+      <h1>Use in any project.</h1>
+      <p class="sub">One CSS file. Three token formats. Works in Lovable, Claude Code, plain HTML, React, Vue — anywhere.</p>
+    </div>
+
+    <section>
+      <h2>1. Plain CSS / HTML</h2>
+      <p>The fastest way. Import once, use everywhere.</p>
+      <div class="code-block">
+        <span class="code-label">In your &lt;head&gt;</span>
+        <pre><code>&lt;!-- Google Fonts (required for Roboto Slab + Roboto Mono + Inter) --&gt;
+&lt;link rel="preconnect" href="https://fonts.googleapis.com" /&gt;
+&lt;link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Roboto+Mono:wght@300;400;500&family=Roboto+Slab:wght@400;500;600;700;900&display=swap" rel="stylesheet" /&gt;
+
+&lt;!-- becker-ds tokens --&gt;
+&lt;link rel="stylesheet" href="https://becker-ds.vercel.app/tokens/tokens.css" /&gt;</code></pre>
+      </div>
+      <div class="code-block">
+        <span class="code-label">Usage</span>
+        <pre><code>.headline &#123;
+  font-family: var(--font-headline);
+  font-size: var(--text-4xl);
+  color: var(--color-text);
+&#125;
+
+.stat &#123;
+  font-family: var(--font-mono);
+  color: var(--color-data);
+&#125;
+
+.card &#123;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: var(--space-6);
+&#125;</code></pre>
+      </div>
+    </section>
+
+    <section>
+      <h2>2. Theme Switching</h2>
+      <p>Apply <code>data-theme</code> to <code>&lt;body&gt;</code> or any container. Themes can be scoped.</p>
+      <div class="code-block">
+        <span class="code-label">HTML</span>
+        <pre><code>&lt;!-- Midnight Blueprint (default, no attribute needed) --&gt;
+&lt;body&gt;
+
+&lt;!-- Light Field --&gt;
+&lt;body data-theme="light-field"&gt;
+
+&lt;!-- Raw Light --&gt;
+&lt;body data-theme="raw-light"&gt;
+
+&lt;!-- Scoped to one component --&gt;
+&lt;section data-theme="light-field"&gt;
+  &lt;!-- This section uses Light Field colors --&gt;
+&lt;/section&gt;</code></pre>
+      </div>
+    </section>
+
+    <section>
+      <h2>3. Tailwind CSS</h2>
+      <p>Download <a href="/tokens/tailwind.config.js">tailwind.config.js</a> and merge into your project config.</p>
+      <div class="code-block">
+        <span class="code-label">tailwind.config.js</span>
+        <pre><code>import beckerDS from './becker-ds/tailwind.config.js';
+
+export default &#123;
+  theme: &#123;
+    extend: beckerDS.theme.extend,
+  &#125;
+&#125;;
+
+// Then use in templates:
+// &lt;h1 class="font-headline text-5xl text-text"&gt;
+// &lt;span class="font-mono text-data"&gt;.347&lt;/span&gt;
+// &lt;div class="bg-surface border border-border rounded-lg p-6"&gt;</code></pre>
+      </div>
+    </section>
+
+    <section>
+      <h2>4. TypeScript / JavaScript</h2>
+      <p>Import typed token values directly. No CSS required.</p>
+      <div class="code-block">
+        <span class="code-label">tokens.ts</span>
+        <pre><code>import &#123; tokens, themes &#125; from './tokens';
+
+// Access theme values
+const mbColors = themes['midnight-blueprint'];
+console.log(mbColors.accent.energy); // '#FBAC42'
+
+// Use in canvas/SVG rendering
+ctx.fillStyle = tokens.themes['midnight-blueprint'].bg.base;
+ctx.font = '700 96px ' + tokens.typography.fonts.headline;</code></pre>
+      </div>
+    </section>
+
+    <section>
+      <h2>5. Claude Code / Lovable prompt</h2>
+      <p>Paste this into any Claude Code or Lovable session to give the AI full context.</p>
+      <div class="code-block">
+        <span class="code-label">System prompt snippet</span>
+        <pre><code>Use the becker-ds design system for all styling.
+Import tokens from: https://becker-ds.vercel.app/tokens/tokens.css
+
+Themes: midnight-blueprint (default), light-field, raw-light
+Apply via data-theme attribute on body or any container.
+
+Fonts:
+  --font-headline: Roboto Slab (slab serif, for headlines)
+  --font-mono: Roboto Mono (monospace, for data/stats)
+  --font-body: Inter (sans-serif, for body/UI)
+
+Key semantic tokens:
+  --color-bg, --color-surface, --color-elevated
+  --color-text, --color-text-2, --color-text-muted
+  --color-accent (energy/highlight), --color-data (stats/numbers)
+  --color-border, --color-border-subtle
+  --space-[0-64], --radius-[none/sm/md/lg/xl/2xl/pill]
+
+Full docs: https://becker-ds.vercel.app</code></pre>
+      </div>
+    </section>
+
+    <section>
+      <h2>Downloads</h2>
+      <div class="download-grid">
+        <a href="/tokens/tokens.css" class="download-card" download>
+          <span class="dl-format">CSS</span>
+          <span class="dl-name">tokens.css</span>
+          <span class="dl-desc">CSS custom properties. All themes. Import in any project.</span>
+        </a>
+        <a href="/tokens/tokens.json" class="download-card" download>
+          <span class="dl-format">JSON</span>
+          <span class="dl-name">tokens.json</span>
+          <span class="dl-desc">Raw token tree. Use with Style Dictionary or custom tooling.</span>
+        </a>
+        <a href="/tokens/tailwind.config.js" class="download-card" download>
+          <span class="dl-format">JS</span>
+          <span class="dl-name">tailwind.config.js</span>
+          <span class="dl-desc">Tailwind theme extension. Merge into your project config.</span>
+        </a>
+        <a href="/tokens/tokens.ts" class="download-card" download>
+          <span class="dl-format">TS</span>
+          <span class="dl-name">tokens.ts</span>
+          <span class="dl-desc">Typed TypeScript constants. For canvas, SVG, or JS rendering.</span>
+        </a>
+      </div>
+    </section>
+  </div>
+</Base>
+
+<style>
+  .page { max-width: 900px; margin: 0 auto; padding: var(--space-16) var(--space-8); }
+  .page-header { margin-bottom: var(--space-16); }
+  .kicker { font-family: var(--font-mono); font-size: var(--text-xs); color: var(--color-accent); letter-spacing: 0.1em; text-transform: uppercase; margin: 0 0 var(--space-2); }
+  h1 { font-family: var(--font-headline); font-size: var(--text-5xl); font-weight: var(--font-bold); color: var(--color-text); margin: 0 0 var(--space-4); line-height: 1.1; }
+  .sub { font-size: var(--text-lg); color: var(--color-text-2); line-height: 1.6; margin: 0; }
+  section { margin-bottom: var(--space-16); }
+  h2 { font-family: var(--font-headline); font-size: var(--text-2xl); font-weight: var(--font-bold); color: var(--color-text); margin: 0 0 var(--space-3); }
+  p { color: var(--color-text-2); font-size: var(--text-md); line-height: 1.6; margin: 0 0 var(--space-5); }
+  a { color: var(--color-accent); }
+  code { font-family: var(--font-mono); font-size: 0.9em; color: var(--color-data); }
+  .code-block { background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius-lg); overflow: hidden; margin-bottom: var(--space-5); }
+  .code-label { font-family: var(--font-mono); font-size: var(--text-xs); color: var(--color-accent); display: block; padding: var(--space-3) var(--space-5); border-bottom: 1px solid var(--color-border); }
+  pre { margin: 0; padding: var(--space-5); overflow-x: auto; }
+  pre code { font-family: var(--font-mono); font-size: var(--text-xs); color: var(--color-text-2); line-height: 1.8; }
+  .download-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: var(--space-4); }
+  .download-card { display: block; padding: var(--space-5); background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius-lg); text-decoration: none; }
+  .download-card:hover { border-color: var(--color-accent); }
+  .dl-format { font-family: var(--font-mono); font-size: var(--text-xs); color: var(--color-accent); display: block; margin-bottom: var(--space-1); }
+  .dl-name { font-family: var(--font-mono); font-size: var(--text-sm); font-weight: var(--font-medium); color: var(--color-text); display: block; margin-bottom: var(--space-2); }
+  .dl-desc { font-size: var(--text-xs); color: var(--color-text-muted); display: block; line-height: 1.5; }
+</style>

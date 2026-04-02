@@ -1,0 +1,193 @@
+/* ============================================================
+   becker-ds — Design Tokens
+   Auto-generated from tokens.json
+   Version: 0.1.0
+   ============================================================ */
+
+/* ── PRIMITIVES ──────────────────────────────────────────── */
+:root {
+  /* Neutral */
+  --primitive-neutral-black:      #000000;
+  --primitive-neutral-900:        #0D0F12;
+  --primitive-neutral-800:        #11212B;
+  --primitive-neutral-700:        #1A2A35;
+  --primitive-neutral-600:        #2A3A45;
+  --primitive-neutral-500:        #4A5A65;
+  --primitive-neutral-400:        #7A8A95;
+  --primitive-neutral-300:        #AABAC5;
+  --primitive-neutral-200:        #D5DFE5;
+  --primitive-neutral-100:        #EDF2F5;
+  --primitive-neutral-50:         #F7FAFB;
+  --primitive-neutral-white:      #FFFFFF;
+  --primitive-neutral-cream:      #F5F0E8;
+  --primitive-neutral-cream-dark: #E8E0D0;
+
+  /* Blue / Slate */
+  --primitive-blue-slate-dark:     #0D1B2A;
+  --primitive-blue-slate:          #1C3248;
+  --primitive-blue-slate-mid:      #2A4A65;
+  --primitive-blue-electric:       #0090D6;
+  --primitive-blue-electric-muted: #005581;
+  --primitive-blue-sky:            #5BB8E8;
+
+  /* Green */
+  --primitive-green-vivid: #399646;
+  --primitive-green-deep:  #2A7D39;
+
+  /* Red */
+  --primitive-red-vivid: #D83726;
+  --primitive-red-deep:  #992313;
+
+  /* Orange */
+  --primitive-orange-gold:      #FBAC42;
+  --primitive-orange-gold-deep: #CE8F36;
+  --primitive-orange-burnt:     #C96A1A;
+
+  /* ── TYPOGRAPHY ─────────────────────────────────────────── */
+  --font-headline: 'Roboto Slab', 'Clarendon', Georgia, serif;
+  --font-mono:     'Roboto Mono', 'Courier Prime', 'Courier New', monospace;
+  --font-body:     'Inter', system-ui, -apple-system, sans-serif;
+
+  --text-2xs: 9px;
+  --text-xs:  11px;
+  --text-sm:  13px;
+  --text-md:  16px;
+  --text-lg:  20px;
+  --text-xl:  24px;
+  --text-2xl: 32px;
+  --text-3xl: 40px;
+  --text-4xl: 48px;
+  --text-5xl: 56px;
+  --text-6xl: 72px;
+  --text-7xl: 96px;
+
+  --font-light:    300;
+  --font-regular:  400;
+  --font-medium:   500;
+  --font-semibold: 600;
+  --font-bold:     700;
+  --font-black:    900;
+
+  --leading-tight:   1.1;
+  --leading-snug:    1.25;
+  --leading-normal:  1.5;
+  --leading-relaxed: 1.625;
+  --leading-loose:   2;
+
+  /* ── SPACING ─────────────────────────────────────────────── */
+  --space-0:  0px;
+  --space-1:  4px;
+  --space-2:  8px;
+  --space-3:  12px;
+  --space-4:  16px;
+  --space-5:  20px;
+  --space-6:  24px;
+  --space-8:  32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-16: 64px;
+  --space-20: 80px;
+  --space-24: 96px;
+  --space-32: 128px;
+  --space-40: 160px;
+  --space-48: 192px;
+  --space-64: 256px;
+
+  /* ── RADIUS ──────────────────────────────────────────────── */
+  --radius-none: 0px;
+  --radius-sm:   2px;
+  --radius-md:   4px;
+  --radius-lg:   8px;
+  --radius-xl:   12px;
+  --radius-2xl:  16px;
+  --radius-pill: 9999px;
+}
+
+/* ── THEME: MIDNIGHT BLUEPRINT (default) ─────────────────── */
+:root,
+[data-theme="midnight-blueprint"] {
+  --color-bg:           #0D1B2A;
+  --color-surface:      #1C3248;
+  --color-elevated:     #2A4A65;
+
+  --color-text:         #F5F0E8;
+  --color-text-2:       #AABAC5;
+  --color-text-muted:   #7A8A95;
+  --color-text-inverse: #0D0F12;
+  --color-on-accent:    #0D0F12;
+
+  --color-accent:          #FBAC42;
+  --color-accent-subtle:   #CE8F36;
+  --color-data:            #0090D6;
+  --color-data-subtle:     #005581;
+  --color-positive:        #399646;
+  --color-negative:        #D83726;
+
+  --color-border:        #2A4A65;
+  --color-border-subtle: #1C3248;
+  --color-border-strong: #7A8A95;
+  --color-border-accent: #FBAC42;
+}
+
+/* ── THEME: LIGHT FIELD ──────────────────────────────────── */
+[data-theme="light-field"] {
+  --color-bg:           #F5F0E8;
+  --color-surface:      #E8E0D0;
+  --color-elevated:     #FFFFFF;
+
+  --color-text:         #11212B;
+  --color-text-2:       #4A5A65;
+  --color-text-muted:   #7A8A95;
+  --color-text-inverse: #F5F0E8;
+  --color-on-accent:    #FFFFFF;
+
+  --color-accent:          #C96A1A;
+  --color-accent-subtle:   #FBAC42;
+  --color-data:            #005581;
+  --color-data-subtle:     #5BB8E8;
+  --color-positive:        #2A7D39;
+  --color-negative:        #992313;
+
+  --color-border:        #D5DFE5;
+  --color-border-subtle: #EDF2F5;
+  --color-border-strong: #4A5A65;
+  --color-border-accent: #C96A1A;
+}
+
+/* ── THEME: RAW LIGHT ────────────────────────────────────── */
+[data-theme="raw-light"] {
+  --color-bg:           #FFFFFF;
+  --color-surface:      #F7FAFB;
+  --color-elevated:     #EDF2F5;
+
+  --color-text:         #0D0F12;
+  --color-text-2:       #4A5A65;
+  --color-text-muted:   #7A8A95;
+  --color-text-inverse: #FFFFFF;
+  --color-on-accent:    #FFFFFF;
+
+  --color-accent:          #C96A1A;
+  --color-accent-subtle:   #FBAC42;
+  --color-data:            #005581;
+  --color-data-subtle:     #5BB8E8;
+  --color-positive:        #2A7D39;
+  --color-negative:        #992313;
+
+  --color-border:        #D5DFE5;
+  --color-border-subtle: #EDF2F5;
+  --color-border-strong: #1A2A35;
+  --color-border-accent: #C96A1A;
+}
+
+/* ── BASE RESETS ─────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-body);
+  font-size: var(--text-md);
+  line-height: var(--leading-normal);
+  margin: 0;
+  -webkit-font-smoothing: antialiased;
+}

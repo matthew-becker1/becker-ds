@@ -1,0 +1,215 @@
+---
+import Base from '../layouts/Base.astro';
+---
+<Base title="Overview">
+  <section class="hero">
+    <div class="hero-inner">
+      <p class="kicker">Personal Design System</p>
+      <h1>becker-ds</h1>
+      <p class="sub">A flexible foundation for sports, editorial, and data-driven design work.<br/>
+      Tokens → Themes → Components. Built once, used everywhere.</p>
+      <div class="cta-row">
+        <a href="/tokens" class="btn-primary">Explore Tokens</a>
+        <a href="/code" class="btn-secondary">Use in a Project</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="themes-preview">
+    <div class="section-label">Themes</div>
+    <h2>Multiple color worlds. One token system.</h2>
+    <p class="section-sub">Switch themes by adding <code>data-theme</code> to any element. The MB/LF/RL buttons in the nav switch the entire page.</p>
+    <div class="theme-cards">
+      <div class="theme-card" data-theme="midnight-blueprint">
+        <span class="theme-tag">midnight-blueprint</span>
+        <div class="swatch-row">
+          <div class="swatch" style="background:#0D1B2A; border: 1px solid #2A4A65;"></div>
+          <div class="swatch" style="background:#1C3248;"></div>
+          <div class="swatch" style="background:#FBAC42;"></div>
+          <div class="swatch" style="background:#0090D6;"></div>
+          <div class="swatch" style="background:#F5F0E8;"></div>
+        </div>
+        <p class="theme-desc">Night game atmosphere. Deep navy field, gold accent, electric data.</p>
+      </div>
+      <div class="theme-card" data-theme="light-field">
+        <span class="theme-tag">light-field</span>
+        <div class="swatch-row">
+          <div class="swatch" style="background:#F5F0E8; border: 1px solid #D5DFE5;"></div>
+          <div class="swatch" style="background:#E8E0D0; border: 1px solid #D5DFE5;"></div>
+          <div class="swatch" style="background:#C96A1A;"></div>
+          <div class="swatch" style="background:#005581;"></div>
+          <div class="swatch" style="background:#11212B;"></div>
+        </div>
+        <p class="theme-desc" style="color:#4A5A65;">Vintage newsprint warmth. Cream field, burnt orange, deep blue.</p>
+      </div>
+      <div class="theme-card" data-theme="raw-light">
+        <span class="theme-tag">raw-light</span>
+        <div class="swatch-row">
+          <div class="swatch" style="background:#FFFFFF; border: 1px solid #D5DFE5;"></div>
+          <div class="swatch" style="background:#F7FAFB; border: 1px solid #D5DFE5;"></div>
+          <div class="swatch" style="background:#C96A1A;"></div>
+          <div class="swatch" style="background:#005581;"></div>
+          <div class="swatch" style="background:#0D0F12;"></div>
+        </div>
+        <p class="theme-desc" style="color:#4A5A65;">Clean and sharp. Pure white, high contrast, clinical data feel.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="type-preview">
+    <div class="section-label">Typography</div>
+    <h2>Three voices.</h2>
+    <div class="type-trio">
+      <div class="type-block">
+        <span class="type-role">Headline</span>
+        <span class="type-family">Roboto Slab</span>
+        <p class="specimen-headline">Walk-Off</p>
+        <p class="type-note">Slab serif. Narrative, editorial, historic. Swap for Clarendon when available.</p>
+      </div>
+      <div class="type-block">
+        <span class="type-role">Data</span>
+        <span class="type-family">Roboto Mono</span>
+        <p class="specimen-mono">.347 AVG</p>
+        <p class="type-note">Monospace. Numbers, stats, dates. Grounds the editorial in truth.</p>
+      </div>
+      <div class="type-block">
+        <span class="type-role">Body / UI</span>
+        <span class="type-family">Inter</span>
+        <p class="specimen-body">The system prioritizes the emotional arc of the game over a comprehensive statistical summary.</p>
+        <p class="type-note">Sans-serif. Prose, labels, interface copy.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="quick-use">
+    <div class="section-label">Quick Start</div>
+    <h2>Use in any project.</h2>
+    <div class="code-blocks">
+      <div class="code-block">
+        <span class="code-label">CSS</span>
+        <pre><code>@import url('https://becker-ds.vercel.app/tokens/tokens.css');
+
+/* Then use semantic tokens */
+.card &#123;
+  background: var(--color-surface);
+  color: var(--color-text);
+  border: 1px solid var(--color-border);
+&#125;</code></pre>
+      </div>
+      <div class="code-block">
+        <span class="code-label">Theme switching</span>
+        <pre><code>&lt;!-- Default: Midnight Blueprint --&gt;
+&lt;body&gt;
+
+&lt;!-- Light Field --&gt;
+&lt;body data-theme="light-field"&gt;
+
+&lt;!-- Raw Light --&gt;
+&lt;body data-theme="raw-light"&gt;
+
+&lt;!-- Scoped to a component --&gt;
+&lt;div data-theme="light-field"&gt;</code></pre>
+      </div>
+    </div>
+    <a href="/code" class="btn-primary" style="margin-top: var(--space-6); display:inline-block;">Full usage docs →</a>
+  </section>
+</Base>
+
+<style>
+  section { padding: var(--space-16) var(--space-8); max-width: 1200px; margin: 0 auto; }
+
+  .hero { padding-top: var(--space-20); padding-bottom: var(--space-20); }
+  .hero-inner { max-width: 760px; }
+  .kicker {
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    color: var(--color-accent);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin: 0 0 var(--space-3);
+  }
+  h1 {
+    font-family: var(--font-headline);
+    font-size: var(--text-7xl);
+    font-weight: var(--font-bold);
+    line-height: var(--leading-tight);
+    margin: 0 0 var(--space-6);
+    color: var(--color-text);
+  }
+  .sub {
+    font-size: var(--text-lg);
+    color: var(--color-text-2);
+    line-height: var(--leading-relaxed);
+    margin: 0 0 var(--space-8);
+  }
+  .cta-row { display: flex; gap: var(--space-4); }
+  .btn-primary {
+    font-family: var(--font-body);
+    font-size: var(--text-sm);
+    font-weight: var(--font-semibold);
+    padding: var(--space-3) var(--space-6);
+    background: var(--color-accent);
+    color: var(--color-on-accent);
+    border-radius: var(--radius-md);
+    text-decoration: none;
+  }
+  .btn-secondary {
+    font-family: var(--font-body);
+    font-size: var(--text-sm);
+    font-weight: var(--font-medium);
+    padding: var(--space-3) var(--space-6);
+    border: 1px solid var(--color-border);
+    color: var(--color-text-2);
+    border-radius: var(--radius-md);
+    text-decoration: none;
+  }
+
+  .section-label {
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    color: var(--color-accent);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: var(--space-2);
+  }
+  h2 {
+    font-family: var(--font-headline);
+    font-size: var(--text-3xl);
+    font-weight: var(--font-bold);
+    color: var(--color-text);
+    margin: 0 0 var(--space-3);
+  }
+  .section-sub { color: var(--color-text-2); font-size: var(--text-md); margin: 0 0 var(--space-8); }
+
+  .theme-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-6); }
+  .theme-card {
+    padding: var(--space-6);
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--color-border-subtle);
+  }
+  .theme-tag {
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    color: var(--color-accent);
+    display: block;
+    margin-bottom: var(--space-4);
+  }
+  .swatch-row { display: flex; gap: var(--space-2); margin-bottom: var(--space-4); }
+  .swatch { width: 32px; height: 32px; border-radius: var(--radius-md); }
+  .theme-desc { font-size: var(--text-sm); color: var(--color-text-2); margin: 0; }
+
+  .type-trio { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-8); margin-top: var(--space-8); }
+  .type-block { border-left: 2px solid var(--color-border); padding-left: var(--space-6); }
+  .type-role { font-family: var(--font-mono); font-size: var(--text-xs); color: var(--color-accent); display: block; margin-bottom: var(--space-1); text-transform: uppercase; letter-spacing: 0.08em; }
+  .type-family { font-family: var(--font-mono); font-size: var(--text-xs); color: var(--color-text-muted); display: block; margin-bottom: var(--space-4); }
+  .specimen-headline { font-family: var(--font-headline); font-size: var(--text-5xl); font-weight: var(--font-bold); color: var(--color-text); margin: 0 0 var(--space-4); line-height: 1; }
+  .specimen-mono { font-family: var(--font-mono); font-size: var(--text-4xl); font-weight: var(--font-medium); color: var(--color-data); margin: 0 0 var(--space-4); line-height: 1; }
+  .specimen-body { font-family: var(--font-body); font-size: var(--text-md); color: var(--color-text); line-height: var(--leading-relaxed); margin: 0 0 var(--space-4); }
+  .type-note { font-size: var(--text-xs); color: var(--color-text-muted); margin: 0; line-height: 1.6; }
+
+  .code-blocks { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-6); margin-top: var(--space-8); }
+  .code-block { background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius-lg); overflow: hidden; }
+  .code-label { font-family: var(--font-mono); font-size: var(--text-xs); color: var(--color-accent); display: block; padding: var(--space-3) var(--space-5); border-bottom: 1px solid var(--color-border); }
+  pre { margin: 0; padding: var(--space-5); overflow-x: auto; }
+  code { font-family: var(--font-mono); font-size: var(--text-xs); color: var(--color-text-2); line-height: 1.8; }
+</style>
