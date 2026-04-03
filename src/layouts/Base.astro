@@ -15,21 +15,57 @@ const { title = 'becker-ds', theme = 'midnight-blueprint' } = Astro.props;
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Roboto+Mono:wght@300;400;500&family=Roboto+Slab:wght@400;500;600;700;900&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="/tokens/tokens.css" />
+  <link rel="stylesheet" href="/styles/docs.css" />
 </head>
 <body>
   <nav class="site-nav">
     <a href="/" class="nav-logo">becker-ds</a>
     <div class="nav-links">
-      <a href="/tokens">Tokens</a>
-      <a href="/themes">Themes</a>
-      <a href="/typography">Typography</a>
-      <a href="/components">Components</a>
-      <a href="/code">Use It</a>
+
+      <div class="nav-group">
+        <span class="nav-group-label">Foundations</span>
+        <div class="nav-dropdown">
+          <a href="/foundations/color">Color</a>
+          <a href="/foundations/typography">Typography</a>
+          <a href="/foundations/spacing">Spacing</a>
+          <a href="/foundations/themes">Themes</a>
+          <a href="/foundations/motion">Motion</a>
+        </div>
+      </div>
+
+      <div class="nav-group">
+        <span class="nav-group-label">Components</span>
+        <div class="nav-dropdown">
+          <a href="/components/stats">Stats</a>
+          <a href="/components/charts">Charts</a>
+          <a href="/components/cards">Cards</a>
+          <a href="/components/editorial">Editorial</a>
+          <a href="/components/badges">Badges</a>
+        </div>
+      </div>
+
+      <div class="nav-group">
+        <span class="nav-group-label">Usage</span>
+        <div class="nav-dropdown">
+          <a href="/usage/code">Code</a>
+          <a href="/usage/accessibility">Accessibility</a>
+          <a href="/usage/governance">Governance</a>
+        </div>
+      </div>
+
+      <div class="nav-group">
+        <span class="nav-group-label">Examples</span>
+        <div class="nav-dropdown">
+          <a href="/examples/editorial-slide">Editorial Slide</a>
+          <a href="/examples/dashboard">Dashboard</a>
+        </div>
+      </div>
+
     </div>
     <div class="theme-switcher">
-      <button data-set-theme="midnight-blueprint">MB</button>
-      <button data-set-theme="light-field">LF</button>
-      <button data-set-theme="raw-light">RL</button>
+      <button data-set-theme="midnight-blueprint" title="Midnight Blueprint">MB</button>
+      <button data-set-theme="light-field" title="Light Field">LF</button>
+      <button data-set-theme="raw-light" title="Raw Light">RL</button>
     </div>
   </nav>
 
@@ -39,7 +75,10 @@ const { title = 'becker-ds', theme = 'midnight-blueprint' } = Astro.props;
 
   <footer>
     <span class="mono">becker-ds v0.1.0</span>
-    <a href="https://github.com/matthew-becker1/becker-ds" target="_blank">GitHub</a>
+    <div class="footer-links">
+      <a href="/usage/code">Use It</a>
+      <a href="https://github.com/matthew-becker1/becker-ds" target="_blank">GitHub</a>
+    </div>
   </footer>
 </body>
 </html>
@@ -50,23 +89,31 @@ const { title = 'becker-ds', theme = 'midnight-blueprint' } = Astro.props;
       const theme = btn.getAttribute('data-set-theme');
       document.documentElement.setAttribute('data-theme', theme);
       localStorage.setItem('becker-ds-theme', theme);
+      document.querySelectorAll('[data-set-theme]').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
     });
   });
   const saved = localStorage.getItem('becker-ds-theme');
-  if (saved) document.documentElement.setAttribute('data-theme', saved);
+  if (saved) {
+    document.documentElement.setAttribute('data-theme', saved);
+    document.querySelector(`[data-set-theme="${saved}"]`)?.classList.add('active');
+  } else {
+    document.querySelector('[data-set-theme="midnight-blueprint"]')?.classList.add('active');
+  }
 </script>
 
 <style>
   .site-nav {
     display: flex;
     align-items: center;
-    gap: var(--space-8);
-    padding: var(--space-4) var(--space-8);
+    gap: var(--space-6);
+    padding: 0 var(--space-8);
     border-bottom: 1px solid var(--color-border);
     background: var(--color-surface);
     position: sticky;
     top: 0;
     z-index: 100;
+    height: 52px;
   }
   .nav-logo {
     font-family: var(--font-mono);
@@ -75,23 +122,66 @@ const { title = 'becker-ds', theme = 'midnight-blueprint' } = Astro.props;
     color: var(--color-accent);
     text-decoration: none;
     letter-spacing: 0.05em;
+    white-space: nowrap;
   }
   .nav-links {
     display: flex;
-    gap: var(--space-6);
+    gap: var(--space-1);
     flex: 1;
+    height: 100%;
   }
-  .nav-links a {
+  .nav-group {
+    position: relative;
+    height: 100%;
+    display: flex;
+    align-items: center;
+  }
+  .nav-group-label {
     font-family: var(--font-body);
     font-size: var(--text-sm);
     font-weight: var(--font-medium);
     color: var(--color-text-2);
-    text-decoration: none;
+    cursor: default;
+    padding: 0 var(--space-3);
+    height: 100%;
+    display: flex;
+    align-items: center;
+    border-bottom: 2px solid transparent;
+    transition: color 0.15s, border-color 0.15s;
   }
-  .nav-links a:hover { color: var(--color-text); }
+  .nav-group:hover .nav-group-label {
+    color: var(--color-text);
+    border-bottom-color: var(--color-accent);
+  }
+  .nav-dropdown {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    background: var(--color-elevated);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    padding: var(--space-2) 0;
+    min-width: 160px;
+    display: none;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.3);
+  }
+  .nav-group:hover .nav-dropdown { display: block; }
+  .nav-dropdown a {
+    display: block;
+    padding: var(--space-2) var(--space-4);
+    font-family: var(--font-body);
+    font-size: var(--text-sm);
+    color: var(--color-text-2);
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  .nav-dropdown a:hover {
+    color: var(--color-text);
+    background: var(--color-surface);
+  }
   .theme-switcher {
     display: flex;
-    gap: var(--space-2);
+    gap: var(--space-1);
   }
   .theme-switcher button {
     font-family: var(--font-mono);
@@ -102,22 +192,26 @@ const { title = 'becker-ds', theme = 'midnight-blueprint' } = Astro.props;
     border-radius: var(--radius-md);
     color: var(--color-text-muted);
     cursor: pointer;
+    transition: all 0.15s;
   }
-  .theme-switcher button:hover {
+  .theme-switcher button:hover,
+  .theme-switcher button.active {
     border-color: var(--color-accent);
     color: var(--color-accent);
+    background: rgba(251,172,66,0.10);
   }
-  main { min-height: calc(100vh - 100px); }
+  main { min-height: calc(100vh - 104px); }
   footer {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding: var(--space-6) var(--space-8);
+    padding: var(--space-5) var(--space-8);
     border-top: 1px solid var(--color-border);
     font-size: var(--text-xs);
     color: var(--color-text-muted);
   }
-  footer a { color: var(--color-text-muted); }
+  .footer-links { display: flex; gap: var(--space-4); }
+  footer a { color: var(--color-text-muted); text-decoration: none; }
   footer a:hover { color: var(--color-accent); }
   .mono { font-family: var(--font-mono); }
 </style>

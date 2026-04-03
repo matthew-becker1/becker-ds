@@ -1,0 +1,259 @@
+---
+import Base from '../../layouts/Base.astro';
+---
+<Base title="Code">
+
+<div class="doc-page">
+
+  <header class="page-header">
+    <span class="page-label">Usage</span>
+    <h1 class="page-title">Using the System</h1>
+    <p class="page-subtitle">Four ways to integrate becker-ds — plain CSS, Tailwind, TypeScript, or as a prompt for Claude/Lovable. All token formats are served from the CDN at becker-ds.vercel.app.</p>
+  </header>
+
+  <!-- QUICK START -->
+  <section class="doc-section">
+    <span class="section-label">Quick Start</span>
+    <h2 class="section-title">Plain CSS (Recommended)</h2>
+    <p class="section-body">The fastest integration. Add two &lt;link&gt; tags and all tokens, fonts, and resets are ready immediately.</p>
+
+    <div class="spec-box">
+      <div class="spec-label">HTML &lt;head&gt;</div>
+      <pre><code>&lt;!-- Google Fonts --&gt;
+&lt;link rel="preconnect" href="https://fonts.googleapis.com" /&gt;
+&lt;link rel="preconnect" href="https://fonts.gstatic.com" crossorigin /&gt;
+&lt;link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Roboto+Mono:wght@300;400;500&amp;family=Roboto+Slab:wght@400;500;600;700;900&amp;display=swap" rel="stylesheet" /&gt;
+
+&lt;!-- becker-ds tokens --&gt;
+&lt;link rel="stylesheet" href="https://becker-ds.vercel.app/tokens/tokens.css" /&gt;</code></pre>
+    </div>
+
+    <p class="section-body" style="margin-top:var(--space-5)">Then use tokens anywhere in your CSS:</p>
+
+    <div class="spec-box">
+      <div class="spec-label">CSS</div>
+      <pre><code>.my-card &#123;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-xl);
+  padding: var(--space-6);
+  font-family: var(--font-body);
+  color: var(--color-text);
+&#125;
+
+.stat-value &#123;
+  font-family: var(--font-mono);
+  font-size: var(--text-3xl);
+  color: var(--color-data);
+&#125;</code></pre>
+    </div>
+  </section>
+
+  <!-- THEME SWITCHING -->
+  <section class="doc-section">
+    <span class="section-label">Theming</span>
+    <h2 class="section-title">Applying Themes</h2>
+
+    <div class="integration-grid">
+      <div class="integration-step">
+        <div class="step-num">1</div>
+        <div class="step-content">
+          <div class="step-title">Global theme</div>
+          <div class="spec-box">
+            <pre><code>&lt;html data-theme="midnight-blueprint"&gt;</code></pre>
+          </div>
+          <p class="step-note">Set on &lt;html&gt; — all semantic tokens cascade down. Available values: <code>midnight-blueprint</code> · <code>light-field</code> · <code>raw-light</code></p>
+        </div>
+      </div>
+
+      <div class="integration-step">
+        <div class="step-num">2</div>
+        <div class="step-content">
+          <div class="step-title">JavaScript switch</div>
+          <div class="spec-box">
+            <pre><code>function setTheme(theme) &#123;
+  document.documentElement
+    .setAttribute('data-theme', theme);
+  localStorage.setItem('becker-ds-theme', theme);
+&#125;
+
+// Restore on load
+const saved = localStorage.getItem('becker-ds-theme');
+if (saved) setTheme(saved);</code></pre>
+          </div>
+        </div>
+      </div>
+
+      <div class="integration-step">
+        <div class="step-num">3</div>
+        <div class="step-content">
+          <div class="step-title">Scoped theme</div>
+          <div class="spec-box">
+            <pre><code>&lt;!-- Page is light-field --&gt;
+&lt;html data-theme="light-field"&gt;
+
+  &lt;!-- This panel is midnight-blueprint --&gt;
+  &lt;div data-theme="midnight-blueprint"&gt;
+    &lt;!-- dark panel within a light page --&gt;
+  &lt;/div&gt;
+
+&lt;/html&gt;</code></pre>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAILWIND -->
+  <section class="doc-section">
+    <span class="section-label">Tailwind</span>
+    <h2 class="section-title">Tailwind Integration</h2>
+    <p class="section-body">Drop the Tailwind config extension into your project. becker-ds tokens become available as Tailwind utility classes.</p>
+
+    <div class="spec-box">
+      <div class="spec-label">terminal</div>
+      <pre><code># Download the Tailwind config
+curl https://becker-ds.vercel.app/tokens/tailwind.config.js -o becker-tailwind.js</code></pre>
+    </div>
+
+    <div class="spec-box" style="margin-top:var(--space-4)">
+      <div class="spec-label">tailwind.config.js</div>
+      <pre><code>const beckerTokens = require('./becker-tailwind');
+
+module.exports = &#123;
+  theme: &#123;
+    extend: &#123;
+      ...beckerTokens.theme.extend
+    &#125;
+  &#125;
+&#125;;</code></pre>
+    </div>
+
+    <div class="spec-box" style="margin-top:var(--space-4)">
+      <div class="spec-label">HTML usage</div>
+      <pre><code>&lt;!-- Tailwind classes map to becker-ds tokens --&gt;
+&lt;div class="bg-surface border border-border rounded-xl p-6"&gt;
+  &lt;p class="font-mono text-3xl text-data"&gt;.342&lt;/p&gt;
+  &lt;p class="font-body text-xs text-muted uppercase tracking-wider"&gt;AVG&lt;/p&gt;
+&lt;/div&gt;</code></pre>
+    </div>
+  </section>
+
+  <!-- TYPESCRIPT -->
+  <section class="doc-section">
+    <span class="section-label">TypeScript</span>
+    <h2 class="section-title">TypeScript Constants</h2>
+    <p class="section-body">Typed token constants for use in component libraries, React, and any JS-driven styling system.</p>
+
+    <div class="spec-box">
+      <div class="spec-label">tokens.ts</div>
+      <pre><code>import tokens from 'https://becker-ds.vercel.app/tokens/tokens.ts';
+
+// Fully typed — IntelliSense works
+tokens.color.accent        // string
+tokens.typography.fonts.headline  // string
+tokens.spacing['space-6']  // '24px'
+
+// Theme-specific values
+tokens.themes['midnight-blueprint'].color.bg  // '#0D1B2A'
+
+// TypeScript types available
+type Theme = 'midnight-blueprint' | 'light-field' | 'raw-light';
+type ThemeTokens = typeof tokens.themes[Theme];</code></pre>
+    </div>
+  </section>
+
+  <!-- CLAUDE / LOVABLE PROMPT -->
+  <section class="doc-section">
+    <span class="section-label">AI Tools</span>
+    <h2 class="section-title">Prompt for Claude / Lovable</h2>
+    <p class="section-body">Copy this as a system prompt or project instruction. Claude Code and Lovable will automatically import the correct tokens and follow the design system.</p>
+
+    <div class="spec-box spec-box--highlight">
+      <div class="spec-label">Copy this prompt</div>
+      <pre><code>This project uses the becker-ds design system. Always include these in the HTML head:
+
+&lt;link rel="preconnect" href="https://fonts.googleapis.com" /&gt;
+&lt;link rel="preconnect" href="https://fonts.gstatic.com" crossorigin /&gt;
+&lt;link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Roboto+Mono:wght@300;400;500&amp;family=Roboto+Slab:wght@400;500;600;700;900&amp;display=swap" rel="stylesheet" /&gt;
+&lt;link rel="stylesheet" href="https://becker-ds.vercel.app/tokens/tokens.css" /&gt;
+
+TOKEN RULES:
+- Never use raw hex colors — always use var(--color-*) tokens
+- Set data-theme="midnight-blueprint" on html by default
+- Font families: var(--font-headline) for display/headers, var(--font-mono) for all data/stats, var(--font-body) for prose/UI
+- Spacing: var(--space-*) for all padding/margin/gap — base unit is 8px
+- Use var(--color-data) for chart/stat primary color, var(--color-accent) for interactive
+- Use var(--radius-xl) for cards, var(--radius-pill) for badges/tags
+
+AVAILABLE THEMES (apply via data-theme attribute):
+- midnight-blueprint (default) — dark, navy/gold/cyan
+- light-field — warm, cream/burnt-orange/deep-blue
+- raw-light — clinical white, high-contrast</code></pre>
+    </div>
+  </section>
+
+  <!-- DOWNLOAD GRID -->
+  <section class="doc-section">
+    <span class="section-label">Downloads</span>
+    <h2 class="section-title">Token Files</h2>
+    <p class="section-body">All token formats are auto-served from the CDN. Download for local use or offline environments.</p>
+
+    <div class="download-grid">
+      <a href="https://becker-ds.vercel.app/tokens/tokens.css" target="_blank" class="download-card">
+        <div class="dl-icon">{ }</div>
+        <div class="dl-info">
+          <div class="dl-name">tokens.css</div>
+          <div class="dl-desc">CSS custom properties — use in any project</div>
+        </div>
+        <div class="dl-arrow">↗</div>
+      </a>
+      <a href="https://becker-ds.vercel.app/tokens/tokens.json" target="_blank" class="download-card">
+        <div class="dl-icon">[ ]</div>
+        <div class="dl-info">
+          <div class="dl-name">tokens.json</div>
+          <div class="dl-desc">Raw token tree — for build tools and parsers</div>
+        </div>
+        <div class="dl-arrow">↗</div>
+      </a>
+      <a href="https://becker-ds.vercel.app/tokens/tailwind.config.js" target="_blank" class="download-card">
+        <div class="dl-icon">TW</div>
+        <div class="dl-info">
+          <div class="dl-name">tailwind.config.js</div>
+          <div class="dl-desc">Tailwind theme extension with all tokens</div>
+        </div>
+        <div class="dl-arrow">↗</div>
+      </a>
+      <a href="https://becker-ds.vercel.app/tokens/tokens.ts" target="_blank" class="download-card">
+        <div class="dl-icon">TS</div>
+        <div class="dl-info">
+          <div class="dl-name">tokens.ts</div>
+          <div class="dl-desc">Typed TypeScript constants with Theme type</div>
+        </div>
+        <div class="dl-arrow">↗</div>
+      </a>
+    </div>
+  </section>
+
+</div>
+</Base>
+
+<style is:global>
+.integration-grid { display: flex; flex-direction: column; gap: var(--space-6); }
+.integration-step { display: flex; gap: var(--space-5); }
+.step-num { font-family: var(--font-mono); font-size: var(--text-lg); color: var(--color-accent); font-weight: 700; min-width: 32px; padding-top: 2px; }
+.step-content { flex: 1; }
+.step-title { font-family: var(--font-headline); font-size: var(--text-md); font-weight: 700; color: var(--color-text); margin-bottom: var(--space-3); }
+.step-note { font-size: var(--text-sm); color: var(--color-text-muted); margin-top: var(--space-2); line-height: 1.5; }
+.spec-box--highlight { border-color: var(--color-accent); }
+.download-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: var(--space-4); }
+@media (max-width: 600px) { .download-grid { grid-template-columns: 1fr; } }
+.download-card { display: flex; align-items: center; gap: var(--space-4); padding: var(--space-5); background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius-xl); text-decoration: none; transition: all 0.15s ease-out; }
+.download-card:hover { border-color: var(--color-accent); background: var(--color-elevated); }
+.dl-icon { font-family: var(--font-mono); font-size: var(--text-md); color: var(--color-accent); width: 40px; text-align: center; flex-shrink: 0; }
+.dl-info { flex: 1; }
+.dl-name { font-family: var(--font-mono); font-size: var(--text-sm); color: var(--color-text); font-weight: 500; margin-bottom: 2px; }
+.dl-desc { font-family: var(--font-body); font-size: var(--text-xs); color: var(--color-text-muted); }
+.dl-arrow { font-family: var(--font-mono); font-size: var(--text-md); color: var(--color-text-muted); transition: color 0.15s; }
+.download-card:hover .dl-arrow { color: var(--color-accent); }
+</style>

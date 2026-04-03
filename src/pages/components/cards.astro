@@ -1,0 +1,243 @@
+---
+import Base from '../../layouts/Base.astro';
+---
+<Base title="Cards">
+
+<div class="doc-page">
+
+  <header class="page-header">
+    <span class="page-label">Components</span>
+    <h1 class="page-title">Cards</h1>
+    <p class="page-subtitle">Cards are the primary container pattern — player cards, game cards, stat panels, and content tiles. All use <code>--color-surface</code> and <code>--radius-xl</code> as their foundation.</p>
+  </header>
+
+  <!-- PLAYER CARD -->
+  <section class="doc-section">
+    <span class="section-label">Variant</span>
+    <h2 class="section-title">Player Card</h2>
+    <p class="section-body">Full player profile card with position, team, stat summary, and optional highlight stat. The richest card format.</p>
+
+    <div class="demo-stage">
+      <div class="card-grid">
+        <div class="player-card">
+          <div class="player-header">
+            <div class="player-avatar">PA</div>
+            <div class="player-info">
+              <div class="player-name">Pete Alonso</div>
+              <div class="player-meta">1B · New York Mets · #20</div>
+            </div>
+            <div class="player-badge">2024</div>
+          </div>
+          <div class="player-stats">
+            <div class="ps-item"><span class="ps-val">.271</span><span class="ps-label">AVG</span></div>
+            <div class="ps-item"><span class="ps-val">46</span><span class="ps-label">HR</span></div>
+            <div class="ps-item"><span class="ps-val">121</span><span class="ps-label">RBI</span></div>
+            <div class="ps-item"><span class="ps-val">.893</span><span class="ps-label">OPS</span></div>
+          </div>
+          <div class="player-footer">
+            <span class="ps-highlight">OPS+ 138 · wRC+ 142</span>
+          </div>
+        </div>
+
+        <div class="player-card">
+          <div class="player-header">
+            <div class="player-avatar" style="background: var(--color-data)">FL</div>
+            <div class="player-info">
+              <div class="player-name">Francisco Lindor</div>
+              <div class="player-meta">SS · New York Mets · #12</div>
+            </div>
+            <div class="player-badge">2024</div>
+          </div>
+          <div class="player-stats">
+            <div class="ps-item"><span class="ps-val">.273</span><span class="ps-label">AVG</span></div>
+            <div class="ps-item"><span class="ps-val">33</span><span class="ps-label">HR</span></div>
+            <div class="ps-item"><span class="ps-val">89</span><span class="ps-label">RBI</span></div>
+            <div class="ps-item"><span class="ps-val">.822</span><span class="ps-label">OPS</span></div>
+          </div>
+          <div class="player-footer">
+            <span class="ps-highlight">Gold Glove · All-Star</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- GAME CARD -->
+  <section class="doc-section">
+    <span class="section-label">Variant</span>
+    <h2 class="section-title">Game Card</h2>
+    <p class="section-body">Compact box score card — home vs away, score, inning/status. Used in game feeds, schedule views, and historical result lists.</p>
+
+    <div class="demo-stage">
+      <div class="card-grid">
+        <div class="game-card">
+          <div class="game-status game-status--final">Final</div>
+          <div class="game-teams">
+            <div class="game-team">
+              <span class="game-abbr">ATL</span>
+              <span class="game-score">2</span>
+            </div>
+            <div class="game-divider">·</div>
+            <div class="game-team game-team--winner">
+              <span class="game-abbr">NYM</span>
+              <span class="game-score">5</span>
+            </div>
+          </div>
+          <div class="game-meta">Sep 14 · Citi Field · 38,421</div>
+        </div>
+
+        <div class="game-card">
+          <div class="game-status game-status--live">Live · B6</div>
+          <div class="game-teams">
+            <div class="game-team">
+              <span class="game-abbr">PHI</span>
+              <span class="game-score">3</span>
+            </div>
+            <div class="game-divider">·</div>
+            <div class="game-team">
+              <span class="game-abbr">NYM</span>
+              <span class="game-score">3</span>
+            </div>
+          </div>
+          <div class="game-meta">Tonight · Citizens Bank Park</div>
+        </div>
+
+        <div class="game-card">
+          <div class="game-status game-status--upcoming">Tomorrow</div>
+          <div class="game-teams">
+            <div class="game-team">
+              <span class="game-abbr">NYM</span>
+              <span class="game-score">—</span>
+            </div>
+            <div class="game-divider">vs</div>
+            <div class="game-team">
+              <span class="game-abbr">WSH</span>
+              <span class="game-score">—</span>
+            </div>
+          </div>
+          <div class="game-meta">7:10 PM ET · Citi Field</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STAT PANEL -->
+  <section class="doc-section">
+    <span class="section-label">Variant</span>
+    <h2 class="section-title">Stat Panel</h2>
+    <p class="section-body">A header + body card with a featured number, chart, or callout. The flexible container pattern for analytics sections.</p>
+
+    <div class="demo-stage">
+      <div class="card-grid card-grid--wide">
+        <div class="stat-panel">
+          <div class="panel-header">
+            <span class="panel-label">Season Overview</span>
+            <span class="panel-badge">2024</span>
+          </div>
+          <div class="panel-body">
+            <div class="panel-hero-stat">
+              <span class="panel-hero-val">.989</span>
+              <span class="panel-hero-label">OPS</span>
+            </div>
+            <div class="panel-sub-stats">
+              <div class="pss"><span class="pss-v">.342</span><span class="pss-l">AVG</span></div>
+              <div class="pss"><span class="pss-v">.418</span><span class="pss-l">OBP</span></div>
+              <div class="pss"><span class="pss-v">.571</span><span class="pss-l">SLG</span></div>
+            </div>
+          </div>
+          <div class="panel-footer">
+            <span style="color:var(--color-positive)">↑ Career high OPS</span>
+          </div>
+        </div>
+
+        <div class="stat-panel">
+          <div class="panel-header">
+            <span class="panel-label">Power Production</span>
+            <span class="panel-badge">NL #1</span>
+          </div>
+          <div class="panel-body">
+            <div class="panel-hero-stat">
+              <span class="panel-hero-val">46</span>
+              <span class="panel-hero-label">HR</span>
+            </div>
+            <div class="panel-sub-stats">
+              <div class="pss"><span class="pss-v">121</span><span class="pss-l">RBI</span></div>
+              <div class="pss"><span class="pss-v">148</span><span class="pss-l">OPS+</span></div>
+              <div class="pss"><span class="pss-v">162</span><span class="pss-l">wRC+</span></div>
+            </div>
+          </div>
+          <div class="panel-footer">
+            <span style="color:var(--color-accent)">NL Home Run leader</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TOKEN SPECS -->
+  <section class="doc-section">
+    <span class="section-label">Anatomy</span>
+    <h2 class="section-title">Token Specs</h2>
+    <table class="token-table">
+      <thead><tr><th>Element</th><th>Token</th></tr></thead>
+      <tbody>
+        <tr><td>Card background</td><td><code>--color-surface</code></td></tr>
+        <tr><td>Card border</td><td><code>1px solid --color-border</code></td></tr>
+        <tr><td>Card radius</td><td><code>--radius-xl (12px)</code></td></tr>
+        <tr><td>Card padding</td><td><code>--space-6 (24px)</code></td></tr>
+        <tr><td>Header background</td><td><code>--color-elevated</code></td></tr>
+        <tr><td>Avatar background</td><td><code>--color-accent</code></td></tr>
+        <tr><td>Player name</td><td><code>--font-headline / --text-lg / --font-bold</code></td></tr>
+        <tr><td>Stat value</td><td><code>--font-mono / --text-xl / --color-data</code></td></tr>
+        <tr><td>Stat label</td><td><code>--font-mono / --text-xs / --color-text-muted</code></td></tr>
+        <tr><td>Live status</td><td><code>--color-negative</code> + pulse animation</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+</div>
+</Base>
+
+<style is:global>
+.card-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: var(--space-5); }
+.card-grid--wide { grid-template-columns: repeat(2, 1fr); }
+@media (max-width: 768px) { .card-grid--wide { grid-template-columns: 1fr; } }
+.player-card { background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius-xl); overflow: hidden; }
+.player-header { display: flex; align-items: center; gap: var(--space-3); padding: var(--space-5); background: var(--color-elevated); }
+.player-avatar { width: 40px; height: 40px; border-radius: var(--radius-lg); background: var(--color-accent); color: var(--color-on-accent); font-family: var(--font-mono); font-size: var(--text-sm); font-weight: 700; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.player-info { flex: 1; }
+.player-name { font-family: var(--font-headline); font-size: var(--text-md); font-weight: 700; color: var(--color-text); }
+.player-meta { font-family: var(--font-body); font-size: var(--text-xs); color: var(--color-text-muted); margin-top: 2px; }
+.player-badge { font-family: var(--font-mono); font-size: var(--text-xs); color: var(--color-accent); }
+.player-stats { display: flex; padding: var(--space-5); gap: 0; }
+.ps-item { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 4px; }
+.ps-val { font-family: var(--font-mono); font-size: var(--text-lg); font-weight: 400; color: var(--color-text); line-height: 1; }
+.ps-label { font-family: var(--font-mono); font-size: var(--text-2xs); color: var(--color-text-muted); text-transform: uppercase; letter-spacing: 0.08em; }
+.player-footer { padding: var(--space-3) var(--space-5); border-top: 1px solid var(--color-border-subtle); }
+.ps-highlight { font-family: var(--font-mono); font-size: var(--text-xs); color: var(--color-text-muted); }
+.game-card { background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius-xl); padding: var(--space-5); }
+.game-status { font-family: var(--font-mono); font-size: var(--text-xs); text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: var(--space-4); }
+.game-status--final { color: var(--color-text-muted); }
+.game-status--live { color: var(--color-negative); }
+.game-status--upcoming { color: var(--color-accent); }
+.game-teams { display: flex; align-items: center; gap: var(--space-3); margin-bottom: var(--space-3); }
+.game-team { display: flex; flex-direction: column; gap: 4px; flex: 1; }
+.game-team--winner .game-score { color: var(--color-accent); }
+.game-abbr { font-family: var(--font-mono); font-size: var(--text-xs); color: var(--color-text-muted); text-transform: uppercase; }
+.game-score { font-family: var(--font-mono); font-size: var(--text-3xl); font-weight: 300; color: var(--color-text); line-height: 1; }
+.game-divider { font-family: var(--font-mono); color: var(--color-border-strong); font-size: var(--text-lg); text-align: center; }
+.game-meta { font-family: var(--font-body); font-size: var(--text-xs); color: var(--color-text-muted); }
+.stat-panel { background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius-xl); overflow: hidden; }
+.panel-header { display: flex; align-items: center; justify-content: space-between; padding: var(--space-4) var(--space-6); background: var(--color-elevated); border-bottom: 1px solid var(--color-border); }
+.panel-label { font-family: var(--font-body); font-size: var(--text-sm); font-weight: 600; color: var(--color-text); }
+.panel-badge { font-family: var(--font-mono); font-size: var(--text-xs); color: var(--color-accent); }
+.panel-body { padding: var(--space-6); display: flex; align-items: center; gap: var(--space-8); }
+.panel-hero-stat { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; }
+.panel-hero-val { font-family: var(--font-mono); font-size: var(--text-4xl); font-weight: 300; color: var(--color-data); line-height: 1; }
+.panel-hero-label { font-family: var(--font-mono); font-size: var(--text-xs); color: var(--color-text-muted); text-transform: uppercase; letter-spacing: 0.1em; }
+.panel-sub-stats { display: flex; gap: var(--space-5); }
+.pss { display: flex; flex-direction: column; gap: 4px; }
+.pss-v { font-family: var(--font-mono); font-size: var(--text-lg); color: var(--color-text); line-height: 1; }
+.pss-l { font-family: var(--font-mono); font-size: var(--text-2xs); color: var(--color-text-muted); text-transform: uppercase; letter-spacing: 0.08em; }
+.panel-footer { padding: var(--space-3) var(--space-6); border-top: 1px solid var(--color-border-subtle); font-family: var(--font-body); font-size: var(--text-xs); }
+</style>

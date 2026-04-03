@@ -1,0 +1,225 @@
+---
+import Base from '../../layouts/Base.astro';
+---
+<Base title="Motion">
+
+<div class="doc-page">
+
+  <header class="page-header">
+    <span class="page-label">Foundations</span>
+    <h1 class="page-title">Motion</h1>
+    <p class="page-subtitle">Motion in becker-ds is purposeful and restrained — it communicates state changes, guides attention to live data, and never decorates for its own sake.</p>
+  </header>
+
+  <!-- PRINCIPLES -->
+  <section class="doc-section">
+    <span class="section-label">Principles</span>
+    <h2 class="section-title">Motion Philosophy</h2>
+    <div class="principle-grid">
+      <div class="principle-card">
+        <div class="principle-icon">→</div>
+        <h3>Purposeful</h3>
+        <p>Every animated element communicates something — a state change, a data update, a live feed pulse. If the animation doesn't add information, remove it.</p>
+      </div>
+      <div class="principle-card">
+        <div class="principle-icon">⊙</div>
+        <h3>Data-first</h3>
+        <p>Animation draws the eye to what changed. Scorebugs pulse on score changes. Stats transition in on load. Nothing loops indefinitely without meaning.</p>
+      </div>
+      <div class="principle-card">
+        <div class="principle-icon">◻</div>
+        <h3>Respects preference</h3>
+        <p>All non-essential motion is disabled under <code>prefers-reduced-motion: reduce</code>. Live data pulses reduce to static highlights. Transitions become instant.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- DURATION -->
+  <section class="doc-section">
+    <span class="section-label">Duration</span>
+    <h2 class="section-title">Timing</h2>
+    <table class="token-table">
+      <thead><tr><th>Name</th><th>Duration</th><th>Use case</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Instant</strong></td><td>0ms</td><td>Reduced motion fallback, immediate state swaps</td></tr>
+        <tr><td><strong>Fast</strong></td><td>100ms</td><td>Hover states, focus rings, button press feedback</td></tr>
+        <tr><td><strong>Standard</strong></td><td>200ms</td><td>Theme switches, dropdown open/close, tooltip appear</td></tr>
+        <tr><td><strong>Deliberate</strong></td><td>350ms</td><td>Panel expand/collapse, data load-in animations</td></tr>
+        <tr><td><strong>Slow</strong></td><td>600ms</td><td>Page transitions, stat count-up animations</td></tr>
+        <tr><td><strong>Pulse</strong></td><td>2s loop</td><td>Live data indicator — scorebug active state only</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- EASING -->
+  <section class="doc-section">
+    <span class="section-label">Easing</span>
+    <h2 class="section-title">Easing Curves</h2>
+    <p class="section-body">Three curves cover all cases. Avoid spring physics and elastic easing — this is sports data, not a consumer app.</p>
+
+    <div class="easing-grid">
+      <div class="easing-card">
+        <div class="easing-demo">
+          <div class="easing-ball easing-standard" id="ball-standard"></div>
+        </div>
+        <div class="easing-name">Standard</div>
+        <code class="easing-value">ease-out</code>
+        <p class="easing-desc">Starts fast, decelerates to rest. Use for elements entering the screen or transitioning into active state.</p>
+      </div>
+      <div class="easing-card">
+        <div class="easing-demo">
+          <div class="easing-ball easing-in" id="ball-in"></div>
+        </div>
+        <div class="easing-name">Exit</div>
+        <code class="easing-value">ease-in</code>
+        <p class="easing-desc">Starts slow, accelerates out. Use for elements leaving the screen — tooltips dismiss, panels close.</p>
+      </div>
+      <div class="easing-card">
+        <div class="easing-demo">
+          <div class="easing-ball easing-linear" id="ball-linear"></div>
+        </div>
+        <div class="easing-name">Linear</div>
+        <code class="easing-value">linear</code>
+        <p class="easing-desc">Constant velocity. Use for continuous loops — the live pulse animation, progress bars, scanning effects.</p>
+      </div>
+    </div>
+    <button class="replay-btn" id="replay-btn">Replay animations</button>
+  </section>
+
+  <!-- HOVER STATES -->
+  <section class="doc-section">
+    <span class="section-label">Interactions</span>
+    <h2 class="section-title">Hover &amp; Focus States</h2>
+    <p class="section-body">Consistent hover transitions across all interactive elements. Fast (100ms) ease-out for all hover/focus. Color transitions use <code>transition: color 0.1s ease-out, background 0.1s ease-out, border-color 0.1s ease-out</code>.</p>
+
+    <div class="hover-demo-grid">
+      <div class="hover-target btn-demo">Button hover</div>
+      <div class="hover-target link-demo">Link hover →</div>
+      <div class="hover-target card-demo">Card hover</div>
+      <div class="hover-target badge-demo">Badge hover</div>
+    </div>
+  </section>
+
+  <!-- LIVE DATA PULSE -->
+  <section class="doc-section">
+    <span class="section-label">Live Data</span>
+    <h2 class="section-title">The Pulse Pattern</h2>
+    <p class="section-body">A slow, 2-second opacity loop signals that a value is live. Used on scorebug active indicators, live stat badges. Always paired with a text label so color-blind users aren't excluded.</p>
+
+    <div class="demo-stage">
+      <div class="scorebug-demo">
+        <div class="scorebug-team">
+          <span class="scorebug-abbr">NYM</span>
+          <span class="scorebug-score">4</span>
+        </div>
+        <div class="scorebug-sep">·</div>
+        <div class="scorebug-team">
+          <span class="scorebug-abbr">ATL</span>
+          <span class="scorebug-score">2</span>
+        </div>
+        <div class="scorebug-live">
+          <span class="live-dot"></span>
+          <span class="live-label">LIVE · T7</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHEN NOT TO ANIMATE -->
+  <section class="doc-section">
+    <span class="section-label">Rules</span>
+    <h2 class="section-title">When NOT to Animate</h2>
+    <div class="rule-grid">
+      <div class="rule-card rule-card--dont">
+        <span class="rule-badge">Don't</span>
+        <p>Animate decorative elements — dividers, background patterns, color fills with no state change.</p>
+      </div>
+      <div class="rule-card rule-card--dont">
+        <span class="rule-badge">Don't</span>
+        <p>Use bounce or elastic easing. It reads as playful and undermines the editorial, data-serious tone.</p>
+      </div>
+      <div class="rule-card rule-card--dont">
+        <span class="rule-badge">Don't</span>
+        <p>Loop animations indefinitely unless they signal live data. Infinite motion is visually fatiguing.</p>
+      </div>
+      <div class="rule-card rule-card--dont">
+        <span class="rule-badge">Don't</span>
+        <p>Animate layout changes (width, height, margin) — they cause reflow. Animate <code>transform</code> and <code>opacity</code> only.</p>
+      </div>
+      <div class="rule-card rule-card--do">
+        <span class="rule-badge">Do</span>
+        <p>Always include <code>@media (prefers-reduced-motion: reduce)</code> overrides that remove or shorten transitions.</p>
+      </div>
+      <div class="rule-card rule-card--do">
+        <span class="rule-badge">Do</span>
+        <p>Use transition on <code>color</code>, <code>background</code>, <code>opacity</code>, and <code>transform</code>. These are GPU-composited and won't cause layout thrash.</p>
+      </div>
+    </div>
+  </section>
+
+</div>
+</Base>
+
+<style is:global>
+.principle-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-6); }
+@media (max-width: 768px) { .principle-grid { grid-template-columns: 1fr; } }
+.principle-card { background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius-xl); padding: var(--space-6); }
+.principle-icon { font-size: var(--text-2xl); color: var(--color-accent); margin-bottom: var(--space-4); }
+.principle-card h3 { font-family: var(--font-headline); font-size: var(--text-lg); font-weight: 700; color: var(--color-text); margin: 0 0 var(--space-3); }
+.principle-card p { font-size: var(--text-sm); color: var(--color-text-2); line-height: 1.6; margin: 0; }
+.easing-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-6); margin-bottom: var(--space-4); }
+@media (max-width: 768px) { .easing-grid { grid-template-columns: 1fr; } }
+.easing-card { background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius-xl); padding: var(--space-6); }
+.easing-demo { height: 40px; position: relative; overflow: hidden; background: var(--color-elevated); border-radius: var(--radius-md); margin-bottom: var(--space-4); }
+.easing-ball { width: 20px; height: 20px; border-radius: 50%; background: var(--color-accent); position: absolute; top: 50%; transform: translateY(-50%) translateX(4px); }
+.easing-ball.animate-right { transform: translateY(-50%) translateX(calc(100% + 4px)); }
+.easing-standard { transition: transform 0.6s ease-out; }
+.easing-in { transition: transform 0.6s ease-in; }
+.easing-linear { transition: transform 0.6s linear; }
+.easing-name { font-family: var(--font-headline); font-size: var(--text-md); font-weight: 700; color: var(--color-text); margin-bottom: 4px; }
+.easing-card code { font-family: var(--font-mono); font-size: var(--text-xs); color: var(--color-accent); display: block; margin-bottom: var(--space-3); }
+.easing-desc { font-size: var(--text-sm); color: var(--color-text-2); line-height: 1.6; margin: 0; }
+.replay-btn { font-family: var(--font-mono); font-size: var(--text-xs); padding: var(--space-2) var(--space-4); background: transparent; border: 1px solid var(--color-border); border-radius: var(--radius-md); color: var(--color-text-muted); cursor: pointer; transition: all 0.1s; }
+.replay-btn:hover { border-color: var(--color-accent); color: var(--color-accent); }
+.hover-demo-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--space-4); }
+@media (max-width: 768px) { .hover-demo-grid { grid-template-columns: 1fr 1fr; } }
+.hover-target { padding: var(--space-4); text-align: center; font-size: var(--text-sm); cursor: pointer; transition: all 0.1s ease-out; border-radius: var(--radius-lg); }
+.btn-demo { background: var(--color-accent); color: var(--color-on-accent); font-family: var(--font-body); font-weight: 600; }
+.btn-demo:hover { background: var(--color-accent-subtle); transform: translateY(-1px); }
+.link-demo { color: var(--color-accent); font-family: var(--font-body); border-bottom: 1px solid transparent; }
+.link-demo:hover { border-bottom-color: var(--color-accent); }
+.card-demo { background: var(--color-surface); border: 1px solid var(--color-border); color: var(--color-text-2); }
+.card-demo:hover { border-color: var(--color-accent); background: var(--color-elevated); color: var(--color-text); }
+.badge-demo { background: var(--color-elevated); border: 1px solid var(--color-border); color: var(--color-text-muted); font-family: var(--font-mono); font-size: var(--text-xs); }
+.badge-demo:hover { border-color: var(--color-data); color: var(--color-data); }
+.scorebug-demo { display: inline-flex; align-items: center; gap: var(--space-4); background: var(--color-elevated); padding: var(--space-3) var(--space-5); border-radius: var(--radius-md); border: 1px solid var(--color-border); }
+.scorebug-team { display: flex; flex-direction: column; align-items: center; gap: 2px; }
+.scorebug-abbr { font-family: var(--font-mono); font-size: var(--text-xs); color: var(--color-text-muted); letter-spacing: 0.05em; }
+.scorebug-score { font-family: var(--font-mono); font-size: var(--text-2xl); font-weight: 400; color: var(--color-text); line-height: 1; }
+.scorebug-sep { font-family: var(--font-mono); color: var(--color-border-strong); font-size: var(--text-lg); }
+.scorebug-live { display: flex; align-items: center; gap: 6px; margin-left: var(--space-2); }
+.live-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--color-negative); animation: pulse-live 2s ease-in-out infinite; }
+.live-label { font-family: var(--font-mono); font-size: var(--text-xs); color: var(--color-negative); letter-spacing: 0.08em; }
+@keyframes pulse-live { 0%, 100% { opacity: 1; } 50% { opacity: 0.3; } }
+.rule-grid { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-4); }
+@media (max-width: 600px) { .rule-grid { grid-template-columns: 1fr; } }
+@media (prefers-reduced-motion: reduce) {
+  .live-dot { animation: none; }
+  .easing-ball { transition: none; }
+  .hover-target { transition: none; }
+}
+</style>
+
+<script>
+function runEasings() {
+  const balls = document.querySelectorAll('.easing-ball');
+  balls.forEach(b => b.classList.remove('animate-right'));
+  requestAnimationFrame(() => {
+    requestAnimationFrame(() => {
+      balls.forEach(b => b.classList.add('animate-right'));
+    });
+  });
+}
+document.getElementById('replay-btn')?.addEventListener('click', runEasings);
+window.addEventListener('load', () => setTimeout(runEasings, 300));
+</script>

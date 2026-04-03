@@ -1,0 +1,285 @@
+---
+// WIN — midnight-blueprint
+// Portrait: 1080×1350 (4:5) + Story: 1080×1920 (9:16)
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Game Recap — Win</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Roboto+Mono:wght@300;400;500&family=Roboto+Slab:wght@400;500;600;700;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/tokens/tokens.css" />
+</head>
+<body data-theme="midnight-blueprint" style="margin:0; background:#111; display:flex; flex-direction:column; align-items:center; gap:48px; padding:48px; font-family:var(--font-body);">
+
+  <p style="font-family:var(--font-mono); font-size:11px; color:#666; text-transform:uppercase; letter-spacing:0.1em; align-self:flex-start;">Social Graphics — WIN — Midnight Blueprint</p>
+
+  <!-- ═══════════════════════════════════════════════════════ -->
+  <!-- PORTRAIT FEED 1080×1350 (rendered at 540×675, 2x)     -->
+  <!-- ═══════════════════════════════════════════════════════ -->
+  <div style="display:flex; flex-direction:column; gap:12px; align-self:flex-start;">
+    <p style="font-family:var(--font-mono); font-size:10px; color:#555; text-transform:uppercase; letter-spacing:0.08em;">Portrait Feed · 1080×1350</p>
+    <div id="portrait" data-theme="midnight-blueprint" style="
+      width: 540px;
+      height: 675px;
+      background: #0D1B2A;
+      border-radius: 8px;
+      overflow: hidden;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+    ">
+      <!-- Gold accent bar -->
+      <div style="position:absolute; left:0; top:0; width:4px; height:100%; background:#FBAC42;"></div>
+
+      <!-- Header strip -->
+      <div style="background:#1C3248; padding:16px 24px 14px 28px; border-bottom:1px solid #2A4A65; flex-shrink:0;">
+        <div style="display:flex; justify-content:space-between; align-items:flex-start;">
+          <div>
+            <div style="font-family:'Roboto Mono',monospace; font-size:8px; color:#FBAC42; letter-spacing:0.08em; text-transform:uppercase; margin-bottom:4px;">GAME RECAP</div>
+            <div style="font-family:'Roboto Mono',monospace; font-size:10px; color:#7A93A5; letter-spacing:0.04em;">APR 2, 2026</div>
+          </div>
+          <div style="font-family:'Roboto Slab',serif; font-size:22px; font-weight:700; color:#399646; line-height:1;">W</div>
+        </div>
+      </div>
+
+      <!-- Headline lockup -->
+      <div style="padding:24px 24px 18px 28px; border-bottom:1px solid #2A4A65; flex-shrink:0;">
+        <div style="font-family:'Roboto Slab',serif; font-size:52px; font-weight:900; color:#F5F0E8; line-height:1; letter-spacing:-0.02em;">Walk-Off.</div>
+        <div style="font-family:'Inter',sans-serif; font-size:14px; color:#AABAC5; line-height:1.5; margin-top:10px;">Verlander goes 7 strong. 12 strikeouts. NYM walks it off in the 9th.</div>
+        <div style="font-family:'Roboto Mono',monospace; font-size:9px; color:#FBAC42; letter-spacing:0.08em; margin-top:12px; text-transform:uppercase;">NYM 4 · MIL 2 · FINAL</div>
+      </div>
+
+      <!-- Linescore -->
+      <div style="padding:14px 24px 14px 28px; border-bottom:1px solid #2A4A65; flex-shrink:0;">
+        <div style="font-family:'Roboto Mono',monospace; font-size:8px; color:#7A93A5; letter-spacing:0.06em; margin-bottom:8px; text-transform:uppercase; display:flex; gap:0;">
+          <span style="width:44px;">TEAM</span>
+          <span style="flex:1; text-align:center;">1</span><span style="flex:1; text-align:center;">2</span><span style="flex:1; text-align:center;">3</span>
+          <span style="flex:1; text-align:center;">4</span><span style="flex:1; text-align:center;">5</span><span style="flex:1; text-align:center;">6</span>
+          <span style="flex:1; text-align:center;">7</span><span style="flex:1; text-align:center;">8</span><span style="flex:1; text-align:center;">9</span>
+          <span style="width:1px; background:#2A4A65; margin:0 8px;"></span>
+          <span style="width:28px; text-align:center;">R</span><span style="width:28px; text-align:center;">H</span><span style="width:28px; text-align:center;">E</span>
+        </div>
+        <!-- NYM row -->
+        <div style="font-family:'Roboto Mono',monospace; font-size:13px; display:flex; align-items:center; margin-bottom:6px;">
+          <span style="width:44px; font-family:'Roboto Slab',serif; font-weight:700; color:#F5F0E8; font-size:14px;">NYM</span>
+          <span style="flex:1; text-align:center; color:#7A93A5;">0</span>
+          <span style="flex:1; text-align:center; color:#7A93A5;">0</span>
+          <span style="flex:1; text-align:center; color:#7A93A5;">0</span>
+          <span style="flex:1; text-align:center; color:#FBAC42; font-weight:500;">2</span>
+          <span style="flex:1; text-align:center; color:#7A93A5;">0</span>
+          <span style="flex:1; text-align:center; color:#FBAC42; font-weight:500;">1</span>
+          <span style="flex:1; text-align:center; color:#FBAC42; font-weight:500;">1</span>
+          <span style="flex:1; text-align:center; color:#7A93A5;">0</span>
+          <span style="flex:1; text-align:center; color:#FBAC42; font-weight:500;">0</span>
+          <span style="width:1px; background:#2A4A65; margin:0 8px;"></span>
+          <span style="width:28px; text-align:center; background:#2A4A65; border-radius:3px; padding:2px 0; color:#FBAC42; font-weight:500;">4</span>
+          <span style="width:28px; text-align:center; color:#7A93A5;">11</span>
+          <span style="width:28px; text-align:center; color:#7A93A5;">0</span>
+        </div>
+        <!-- MIL row -->
+        <div style="font-family:'Roboto Mono',monospace; font-size:13px; display:flex; align-items:center;">
+          <span style="width:44px; font-family:'Roboto Slab',serif; font-weight:400; color:#AABAC5; font-size:14px;">MIL</span>
+          <span style="flex:1; text-align:center; color:#7A93A5;">0</span>
+          <span style="flex:1; text-align:center; color:#7A93A5;">0</span>
+          <span style="flex:1; text-align:center; color:#FBAC42; font-weight:500;">1</span>
+          <span style="flex:1; text-align:center; color:#7A93A5;">0</span>
+          <span style="flex:1; text-align:center; color:#7A93A5;">0</span>
+          <span style="flex:1; text-align:center; color:#7A93A5;">0</span>
+          <span style="flex:1; text-align:center; color:#FBAC42; font-weight:500;">1</span>
+          <span style="flex:1; text-align:center; color:#7A93A5;">0</span>
+          <span style="flex:1; text-align:center; color:#7A93A5;">0</span>
+          <span style="width:1px; background:#2A4A65; margin:0 8px;"></span>
+          <span style="width:28px; text-align:center; background:#2A4A65; border-radius:3px; padding:2px 0; color:#AABAC5;">2</span>
+          <span style="width:28px; text-align:center; color:#7A93A5;">7</span>
+          <span style="width:28px; text-align:center; color:#7A93A5;">2</span>
+        </div>
+      </div>
+
+      <!-- Winning pitcher + top performer -->
+      <div style="padding:14px 24px 14px 28px; border-bottom:1px solid #2A4A65; display:flex; gap:0; flex-shrink:0;">
+        <!-- Pitcher -->
+        <div style="flex:1; padding-right:16px; border-right:1px solid #2A4A65;">
+          <div style="font-family:'Roboto Mono',monospace; font-size:8px; color:#7A93A5; letter-spacing:0.06em; text-transform:uppercase; margin-bottom:8px;">W · VERLANDER</div>
+          <div style="display:flex; gap:20px;">
+            <div>
+              <div style="font-family:'Roboto Mono',monospace; font-size:8px; color:#7A93A5; letter-spacing:0.04em; margin-bottom:3px;">IP</div>
+              <div style="font-family:'Roboto Mono',monospace; font-size:20px; font-weight:500; color:#F5F0E8; line-height:1;">7.0</div>
+            </div>
+            <div>
+              <div style="font-family:'Roboto Mono',monospace; font-size:8px; color:#7A93A5; letter-spacing:0.04em; margin-bottom:3px;">K</div>
+              <div style="font-family:'Roboto Mono',monospace; font-size:20px; font-weight:500; color:#F5F0E8; line-height:1;">12</div>
+            </div>
+            <div>
+              <div style="font-family:'Roboto Mono',monospace; font-size:8px; color:#7A93A5; letter-spacing:0.04em; margin-bottom:3px;">ERA</div>
+              <div style="font-family:'Roboto Mono',monospace; font-size:20px; font-weight:500; color:#F5F0E8; line-height:1;">1.29</div>
+            </div>
+          </div>
+        </div>
+        <!-- Top performer -->
+        <div style="flex:1; padding-left:16px;">
+          <div style="font-family:'Roboto Mono',monospace; font-size:8px; color:#7A93A5; letter-spacing:0.06em; text-transform:uppercase; margin-bottom:8px;">★ LINDOR</div>
+          <div style="display:flex; gap:20px;">
+            <div>
+              <div style="font-family:'Roboto Mono',monospace; font-size:8px; color:#7A93A5; letter-spacing:0.04em; margin-bottom:3px;">AB</div>
+              <div style="font-family:'Roboto Mono',monospace; font-size:20px; font-weight:500; color:#F5F0E8; line-height:1;">4</div>
+            </div>
+            <div>
+              <div style="font-family:'Roboto Mono',monospace; font-size:8px; color:#7A93A5; letter-spacing:0.04em; margin-bottom:3px;">H</div>
+              <div style="font-family:'Roboto Mono',monospace; font-size:20px; font-weight:500; color:#0090D6; line-height:1;">3</div>
+            </div>
+            <div>
+              <div style="font-family:'Roboto Mono',monospace; font-size:8px; color:#7A93A5; letter-spacing:0.04em; margin-bottom:3px;">RBI</div>
+              <div style="font-family:'Roboto Mono',monospace; font-size:20px; font-weight:500; color:#0090D6; line-height:1;">2</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Top moment -->
+      <div style="padding:14px 24px 14px 28px; border-bottom:1px solid #2A4A65; flex-shrink:0;">
+        <div style="font-family:'Roboto Mono',monospace; font-size:8px; color:#FBAC42; letter-spacing:0.06em; text-transform:uppercase; margin-bottom:8px;">TOP MOMENT</div>
+        <div style="font-family:'Roboto Slab',serif; font-size:13px; color:#F5F0E8; line-height:1.5;">"Lindor's walk-off single scores Alonso from second. Citi Field erupts."</div>
+      </div>
+
+      <!-- Next game -->
+      <div style="padding:14px 24px 14px 28px; margin-top:auto; flex-shrink:0;">
+        <div style="font-family:'Roboto Mono',monospace; font-size:8px; color:#7A93A5; letter-spacing:0.06em; text-transform:uppercase; margin-bottom:6px;">NEXT GAME</div>
+        <div style="display:flex; justify-content:space-between; align-items:baseline;">
+          <div style="font-family:'Roboto Mono',monospace; font-size:13px; font-weight:500; color:#F5F0E8;">NYM vs MIL</div>
+          <div style="font-family:'Roboto Mono',monospace; font-size:11px; color:#AABAC5;">APR 3 · 7:10 PM ET</div>
+        </div>
+        <div style="font-family:'Roboto Mono',monospace; font-size:9px; color:#7A93A5; margin-top:3px;">Citi Field · ESPN</div>
+      </div>
+
+      <!-- Wordmark -->
+      <div style="position:absolute; bottom:14px; right:20px; font-family:'Roboto Mono',monospace; font-size:8px; color:#2A4A65; letter-spacing:0.06em;">becker-ds</div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════════ -->
+  <!-- STORY 1080×1920 (rendered at 405×720, 2.67x)          -->
+  <!-- ═══════════════════════════════════════════════════════ -->
+  <div style="display:flex; flex-direction:column; gap:12px; align-self:flex-start;">
+    <p style="font-family:var(--font-mono); font-size:10px; color:#555; text-transform:uppercase; letter-spacing:0.08em;">Story · 1080×1920</p>
+    <div id="story" data-theme="midnight-blueprint" style="
+      width: 405px;
+      height: 720px;
+      background: #0D1B2A;
+      border-radius: 8px;
+      overflow: hidden;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+    ">
+      <!-- Gold accent bar -->
+      <div style="position:absolute; left:0; top:0; width:4px; height:100%; background:#FBAC42;"></div>
+
+      <!-- Top label -->
+      <div style="padding:28px 20px 0 24px; flex-shrink:0;">
+        <div style="font-family:'Roboto Mono',monospace; font-size:8px; color:#FBAC42; letter-spacing:0.1em; text-transform:uppercase;">GAME RECAP · APR 2, 2026</div>
+      </div>
+
+      <!-- Big headline -->
+      <div style="padding:16px 20px 0 24px; flex-shrink:0;">
+        <div style="font-family:'Roboto Slab',serif; font-size:72px; font-weight:900; color:#F5F0E8; line-height:0.95; letter-spacing:-0.02em;">Walk<br>-Off.</div>
+        <div style="font-family:'Roboto Slab',serif; font-size:22px; font-weight:700; color:#399646; margin-top:12px;">W</div>
+      </div>
+
+      <!-- Score hero -->
+      <div style="padding:20px 20px 0 24px; flex-shrink:0;">
+        <div style="display:flex; align-items:baseline; gap:12px;">
+          <div style="font-family:'Roboto Mono',monospace; font-size:64px; font-weight:300; color:#FBAC42; line-height:1;">4</div>
+          <div style="font-family:'Roboto Mono',monospace; font-size:28px; color:#2A4A65; line-height:1; align-self:center;">–</div>
+          <div style="font-family:'Roboto Mono',monospace; font-size:48px; font-weight:300; color:#AABAC5; line-height:1;">2</div>
+        </div>
+        <div style="font-family:'Roboto Mono',monospace; font-size:9px; color:#7A93A5; letter-spacing:0.06em; margin-top:4px;">NYM · MIL · FINAL</div>
+      </div>
+
+      <!-- Divider -->
+      <div style="margin:16px 20px 16px 24px; height:1px; background:#2A4A65; flex-shrink:0;"></div>
+
+      <!-- Linescore compact -->
+      <div style="padding:0 20px 0 24px; flex-shrink:0;">
+        <div style="font-family:'Roboto Mono',monospace; font-size:8px; color:#7A93A5; display:flex; margin-bottom:6px;">
+          <span style="width:36px;">TEAM</span>
+          <span style="flex:1; text-align:center;">1</span><span style="flex:1; text-align:center;">2</span><span style="flex:1; text-align:center;">3</span>
+          <span style="flex:1; text-align:center;">4</span><span style="flex:1; text-align:center;">5</span><span style="flex:1; text-align:center;">6</span>
+          <span style="flex:1; text-align:center;">7</span><span style="flex:1; text-align:center;">8</span><span style="flex:1; text-align:center;">9</span>
+          <span style="width:1px; background:#2A4A65; margin:0 6px;"></span>
+          <span style="width:22px; text-align:center;">R</span>
+        </div>
+        <div style="font-family:'Roboto Mono',monospace; font-size:12px; display:flex; align-items:center; margin-bottom:5px;">
+          <span style="width:36px; font-family:'Roboto Slab',serif; font-weight:700; color:#F5F0E8; font-size:13px;">NYM</span>
+          <span style="flex:1; text-align:center; color:#7A93A5;">0</span><span style="flex:1; text-align:center; color:#7A93A5;">0</span><span style="flex:1; text-align:center; color:#7A93A5;">0</span>
+          <span style="flex:1; text-align:center; color:#FBAC42; font-weight:500;">2</span><span style="flex:1; text-align:center; color:#7A93A5;">0</span><span style="flex:1; text-align:center; color:#FBAC42; font-weight:500;">1</span>
+          <span style="flex:1; text-align:center; color:#FBAC42; font-weight:500;">1</span><span style="flex:1; text-align:center; color:#7A93A5;">0</span><span style="flex:1; text-align:center; color:#FBAC42; font-weight:500;">0</span>
+          <span style="width:1px; background:#2A4A65; margin:0 6px;"></span>
+          <span style="width:22px; text-align:center; background:#2A4A65; border-radius:3px; color:#FBAC42; font-weight:500;">4</span>
+        </div>
+        <div style="font-family:'Roboto Mono',monospace; font-size:12px; display:flex; align-items:center;">
+          <span style="width:36px; font-family:'Roboto Slab',serif; font-weight:400; color:#AABAC5; font-size:13px;">MIL</span>
+          <span style="flex:1; text-align:center; color:#7A93A5;">0</span><span style="flex:1; text-align:center; color:#7A93A5;">0</span><span style="flex:1; text-align:center; color:#FBAC42; font-weight:500;">1</span>
+          <span style="flex:1; text-align:center; color:#7A93A5;">0</span><span style="flex:1; text-align:center; color:#7A93A5;">0</span><span style="flex:1; text-align:center; color:#7A93A5;">0</span>
+          <span style="flex:1; text-align:center; color:#FBAC42; font-weight:500;">1</span><span style="flex:1; text-align:center; color:#7A93A5;">0</span><span style="flex:1; text-align:center; color:#7A93A5;">0</span>
+          <span style="width:1px; background:#2A4A65; margin:0 6px;"></span>
+          <span style="width:22px; text-align:center; background:#2A4A65; border-radius:3px; color:#AABAC5;">2</span>
+        </div>
+      </div>
+
+      <!-- Divider -->
+      <div style="margin:16px 20px 16px 24px; height:1px; background:#2A4A65; flex-shrink:0;"></div>
+
+      <!-- Pitcher + performer side by side -->
+      <div style="padding:0 20px 0 24px; display:flex; gap:16px; flex-shrink:0;">
+        <div style="flex:1;">
+          <div style="font-family:'Roboto Mono',monospace; font-size:8px; color:#7A93A5; letter-spacing:0.06em; text-transform:uppercase; margin-bottom:8px;">W · VERLANDER</div>
+          <div style="display:flex; gap:16px;">
+            <div><div style="font-family:'Roboto Mono',monospace; font-size:7px; color:#7A93A5; margin-bottom:2px;">IP</div><div style="font-family:'Roboto Mono',monospace; font-size:18px; font-weight:500; color:#F5F0E8;">7.0</div></div>
+            <div><div style="font-family:'Roboto Mono',monospace; font-size:7px; color:#7A93A5; margin-bottom:2px;">K</div><div style="font-family:'Roboto Mono',monospace; font-size:18px; font-weight:500; color:#F5F0E8;">12</div></div>
+            <div><div style="font-family:'Roboto Mono',monospace; font-size:7px; color:#7A93A5; margin-bottom:2px;">ERA</div><div style="font-family:'Roboto Mono',monospace; font-size:18px; font-weight:500; color:#F5F0E8;">1.29</div></div>
+          </div>
+        </div>
+        <div style="width:1px; background:#2A4A65;"></div>
+        <div style="flex:1;">
+          <div style="font-family:'Roboto Mono',monospace; font-size:8px; color:#7A93A5; letter-spacing:0.06em; text-transform:uppercase; margin-bottom:8px;">★ LINDOR</div>
+          <div style="display:flex; gap:16px;">
+            <div><div style="font-family:'Roboto Mono',monospace; font-size:7px; color:#7A93A5; margin-bottom:2px;">H</div><div style="font-family:'Roboto Mono',monospace; font-size:18px; font-weight:500; color:#0090D6;">3</div></div>
+            <div><div style="font-family:'Roboto Mono',monospace; font-size:7px; color:#7A93A5; margin-bottom:2px;">RBI</div><div style="font-family:'Roboto Mono',monospace; font-size:18px; font-weight:500; color:#0090D6;">2</div></div>
+            <div><div style="font-family:'Roboto Mono',monospace; font-size:7px; color:#7A93A5; margin-bottom:2px;">HR</div><div style="font-family:'Roboto Mono',monospace; font-size:18px; font-weight:500; color:#F5F0E8;">1</div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Divider -->
+      <div style="margin:16px 20px 16px 24px; height:1px; background:#2A4A65; flex-shrink:0;"></div>
+
+      <!-- Top moment -->
+      <div style="padding:0 20px 0 24px; flex-shrink:0;">
+        <div style="font-family:'Roboto Mono',monospace; font-size:8px; color:#FBAC42; letter-spacing:0.06em; text-transform:uppercase; margin-bottom:8px;">TOP MOMENT</div>
+        <div style="font-family:'Roboto Slab',serif; font-size:13px; color:#F5F0E8; line-height:1.55;">"Lindor's walk-off single scores Alonso from second. Citi Field erupts."</div>
+      </div>
+
+      <!-- Spacer -->
+      <div style="flex:1;"></div>
+
+      <!-- Next game footer -->
+      <div style="padding:14px 20px 20px 24px; background:#1C3248; border-top:1px solid #2A4A65; flex-shrink:0;">
+        <div style="font-family:'Roboto Mono',monospace; font-size:8px; color:#7A93A5; letter-spacing:0.06em; text-transform:uppercase; margin-bottom:6px;">NEXT GAME</div>
+        <div style="display:flex; justify-content:space-between; align-items:baseline;">
+          <div style="font-family:'Roboto Mono',monospace; font-size:14px; font-weight:500; color:#F5F0E8;">NYM vs MIL</div>
+          <div style="font-family:'Roboto Mono',monospace; font-size:11px; color:#AABAC5;">APR 3 · 7:10 PM ET</div>
+        </div>
+        <div style="font-family:'Roboto Mono',monospace; font-size:9px; color:#7A93A5; margin-top:2px;">Citi Field · ESPN</div>
+      </div>
+
+      <!-- Wordmark -->
+      <div style="position:absolute; bottom:14px; right:16px; font-family:'Roboto Mono',monospace; font-size:7px; color:#2A4A65; letter-spacing:0.06em;">becker-ds</div>
+    </div>
+  </div>
+
+</body>
+</html>

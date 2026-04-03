@@ -1,0 +1,258 @@
+---
+import Base from '../../layouts/Base.astro';
+---
+<Base title="Governance">
+
+<div class="doc-page">
+
+  <header class="page-header">
+    <span class="page-label">Usage</span>
+    <h1 class="page-title">Governance</h1>
+    <p class="page-subtitle">Rules, boundaries, and evolution of the system. What's stable, what's experimental, how to extend without breaking, and what absolutely cannot change.</p>
+  </header>
+
+  <!-- WHAT THE SYSTEM IS -->
+  <section class="doc-section">
+    <span class="section-label">Scope</span>
+    <h2 class="section-title">What becker-ds Is</h2>
+    <p class="section-body">A personal, universal design system built for sports/editorial work. Applicable to any data-driven project. Not locked to any framework, not tied to a single brand.</p>
+
+    <div class="scope-grid">
+      <div class="scope-card scope-card--yes">
+        <div class="scope-badge">In scope</div>
+        <ul>
+          <li>Color token system (3-tier: primitive → theme → semantic)</li>
+          <li>Typography trio (headline / mono / body)</li>
+          <li>8-point spacing scale + radius tokens</li>
+          <li>Three named editorial themes</li>
+          <li>Core component patterns (stat, chart, card, editorial, badge)</li>
+          <li>Token output in CSS, JSON, Tailwind, TypeScript</li>
+        </ul>
+      </div>
+      <div class="scope-card scope-card--no">
+        <div class="scope-badge scope-badge--no">Out of scope</div>
+        <ul>
+          <li>JavaScript framework components (React, Vue, Svelte) — bring your own</li>
+          <li>Full charting library — this system uses CSS charts only</li>
+          <li>Icon system — token-layer, not bundled</li>
+          <li>Animation library — use CSS transitions with the motion guidelines</li>
+          <li>Brand-specific identity — this is a system, not a logo</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- STABLE vs EXPERIMENTAL -->
+  <section class="doc-section">
+    <span class="section-label">Stability</span>
+    <h2 class="section-title">What's Stable</h2>
+
+    <table class="token-table">
+      <thead>
+        <tr><th>Layer</th><th>Stability</th><th>Notes</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Primitive tokens</td>
+          <td><span class="stability stable">Stable</span></td>
+          <td>Raw color values. Change only when a new base palette is needed. Breaking change.</td>
+        </tr>
+        <tr>
+          <td>Theme tokens</td>
+          <td><span class="stability stable">Stable</span></td>
+          <td>The three themes are permanent. New themes can be added but existing ones will not be removed.</td>
+        </tr>
+        <tr>
+          <td>Semantic tokens</td>
+          <td><span class="stability stable">Stable</span></td>
+          <td>The role names (--color-bg, --color-accent) are frozen. Values can shift in minor versions.</td>
+        </tr>
+        <tr>
+          <td>Typography scale</td>
+          <td><span class="stability stable">Stable</span></td>
+          <td>13 fixed steps. Font families are stable; exact fallback stacks may update.</td>
+        </tr>
+        <tr>
+          <td>Spacing scale</td>
+          <td><span class="stability stable">Stable</span></td>
+          <td>8-point base. The named steps are frozen.</td>
+        </tr>
+        <tr>
+          <td>Component patterns</td>
+          <td><span class="stability beta">Beta</span></td>
+          <td>HTML structure and CSS class names may evolve until v1.0.</td>
+        </tr>
+        <tr>
+          <td>Tailwind config</td>
+          <td><span class="stability beta">Beta</span></td>
+          <td>Tracks semantic tokens exactly. Will update when tokens update.</td>
+        </tr>
+        <tr>
+          <td>Advanced components (editorial slide, dashboard)</td>
+          <td><span class="stability experimental">Experimental</span></td>
+          <td>High-composition patterns that may change significantly.</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- HOW TO EXTEND -->
+  <section class="doc-section">
+    <span class="section-label">Extension</span>
+    <h2 class="section-title">How to Extend the System</h2>
+
+    <div class="extension-guide">
+      <div class="extension-step">
+        <div class="ext-num">1</div>
+        <div class="ext-content">
+          <h3>Add a project-specific color</h3>
+          <p>Define it as a CSS variable that references a primitive. Never add a new raw hex that doesn't exist in the primitive layer.</p>
+          <div class="spec-box">
+            <pre><code>/* Good — references existing primitive */
+:root &#123;
+  --color-team-home: var(--primitive-blue-electric);
+  --color-team-away: var(--primitive-orange-gold);
+&#125;
+
+/* Bad — introduces untracked raw value */
+:root &#123;
+  --color-team-home: #0033A0;  /* ← don't */
+&#125;</code></pre>
+          </div>
+        </div>
+      </div>
+
+      <div class="extension-step">
+        <div class="ext-num">2</div>
+        <div class="ext-content">
+          <h3>Add a project-specific theme</h3>
+          <p>Create a new <code>data-theme</code> block that maps semantic roles to your palette. All semantic token names must be present.</p>
+          <div class="spec-box">
+            <pre><code>[data-theme="mets-blue"] &#123;
+  --color-bg:      #002D72;   /* Mets navy */
+  --color-surface: #0033A0;
+  --color-accent:  #FF5910;   /* Mets orange */
+  --color-data:    #FFFFFF;
+  /* ... all other semantic tokens */
+&#125;</code></pre>
+          </div>
+        </div>
+      </div>
+
+      <div class="extension-step">
+        <div class="ext-num">3</div>
+        <div class="ext-content">
+          <h3>Add a new component</h3>
+          <p>Use only semantic tokens — never primitive values. Follow the existing naming conventions for classes. Document it.</p>
+          <div class="spec-box">
+            <pre><code>.new-component &#123;
+  background: var(--color-surface);    /* ✓ semantic */
+  border: 1px solid var(--color-border);  /* ✓ semantic */
+  border-radius: var(--radius-xl);        /* ✓ token */
+  padding: var(--space-6);               /* ✓ token */
+  font-family: var(--font-mono);         /* ✓ token */
+  color: var(--color-data);              /* ✓ semantic */
+&#125;</code></pre>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHAT NOT TO DO -->
+  <section class="doc-section">
+    <span class="section-label">Constraints</span>
+    <h2 class="section-title">Hard Rules — Never Violate These</h2>
+
+    <div class="hard-rules">
+      <div class="hard-rule">
+        <span class="rule-x">✕</span>
+        <div>
+          <strong>Never use raw hex in component CSS.</strong> Always reference a semantic token. If the exact color you need doesn't exist as a semantic token, add it as a primitive first, then alias it.
+        </div>
+      </div>
+      <div class="hard-rule">
+        <span class="rule-x">✕</span>
+        <div>
+          <strong>Never remove an existing semantic token.</strong> Removing <code>--color-accent</code> is a breaking change that affects every component in every project using the system.
+        </div>
+      </div>
+      <div class="hard-rule">
+        <span class="rule-x">✕</span>
+        <div>
+          <strong>Never use the headline font (Roboto Slab) for body text or data values.</strong> The three-voice typography system depends on strict role separation.
+        </div>
+      </div>
+      <div class="hard-rule">
+        <span class="rule-x">✕</span>
+        <div>
+          <strong>Never add a spacing value that isn't in the scale.</strong> If you need 20px, use <code>--space-5</code>. If you need something between scale steps, reconsider the design.
+        </div>
+      </div>
+      <div class="hard-rule">
+        <span class="rule-x">✕</span>
+        <div>
+          <strong>Never apply the system's semantic tokens for decorative purposes that don't match their role.</strong> <code>--color-negative</code> is for errors and losses — not for a red accent that happens to look good.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- VERSION HISTORY -->
+  <section class="doc-section">
+    <span class="section-label">Changelog</span>
+    <h2 class="section-title">Version History</h2>
+
+    <div class="changelog">
+      <div class="changelog-entry">
+        <div class="changelog-version">v0.1.0</div>
+        <div class="changelog-date">April 2026</div>
+        <div class="changelog-notes">
+          <ul>
+            <li>Initial release — three-tier token architecture</li>
+            <li>Three themes: Midnight Blueprint, Light Field, Raw Light</li>
+            <li>Typography trio: Roboto Slab / Roboto Mono / Inter</li>
+            <li>Full spacing and radius scale</li>
+            <li>Core components: stat, chart, card, editorial, badge, scorebug</li>
+            <li>Token outputs: CSS, JSON, Tailwind, TypeScript</li>
+            <li>Documentation site: becker-ds.vercel.app</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</div>
+</Base>
+
+<style is:global>
+.scope-grid { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-6); }
+@media (max-width: 768px) { .scope-grid { grid-template-columns: 1fr; } }
+.scope-card { background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius-xl); padding: var(--space-6); }
+.scope-card--yes { border-color: var(--color-positive); }
+.scope-card--no { border-color: var(--color-border); }
+.scope-badge { font-family: var(--font-mono); font-size: var(--text-xs); color: var(--color-positive); text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: var(--space-4); }
+.scope-badge--no { color: var(--color-text-muted); }
+.scope-card ul { margin: 0; padding-left: var(--space-5); }
+.scope-card li { font-size: var(--text-sm); color: var(--color-text-2); line-height: 1.6; margin-bottom: 4px; }
+.stability { font-family: var(--font-mono); font-size: var(--text-xs); padding: 2px 8px; border-radius: var(--radius-pill); }
+.stable { background: rgba(57,150,70,0.15); color: var(--color-positive); }
+.beta { background: rgba(251,172,66,0.15); color: var(--color-accent); }
+.experimental { background: rgba(0,144,214,0.15); color: var(--color-data); }
+.extension-guide { display: flex; flex-direction: column; gap: var(--space-8); }
+.extension-step { display: flex; gap: var(--space-5); }
+.ext-num { font-family: var(--font-mono); font-size: var(--text-xl); color: var(--color-accent); font-weight: 700; min-width: 32px; padding-top: 2px; }
+.ext-content { flex: 1; }
+.ext-content h3 { font-family: var(--font-headline); font-size: var(--text-lg); font-weight: 700; color: var(--color-text); margin: 0 0 var(--space-3); }
+.ext-content p { font-size: var(--text-sm); color: var(--color-text-2); line-height: 1.6; margin: 0 0 var(--space-4); }
+.hard-rules { display: flex; flex-direction: column; gap: var(--space-3); }
+.hard-rule { display: flex; gap: var(--space-4); padding: var(--space-5); background: rgba(216,55,38,0.08); border: 1px solid rgba(216,55,38,0.20); border-radius: var(--radius-lg); font-size: var(--text-sm); color: var(--color-text-2); line-height: 1.6; }
+.rule-x { font-family: var(--font-mono); color: var(--color-negative); font-size: var(--text-lg); flex-shrink: 0; line-height: 1.2; }
+.hard-rule strong { color: var(--color-text); }
+.changelog { display: flex; flex-direction: column; gap: var(--space-6); }
+.changelog-entry { display: flex; gap: var(--space-6); }
+.changelog-version { font-family: var(--font-mono); font-size: var(--text-md); font-weight: 700; color: var(--color-accent); min-width: 60px; }
+.changelog-date { font-family: var(--font-mono); font-size: var(--text-xs); color: var(--color-text-muted); min-width: 100px; padding-top: 3px; }
+.changelog-notes ul { margin: 0; padding-left: var(--space-5); }
+.changelog-notes li { font-size: var(--text-sm); color: var(--color-text-2); line-height: 1.7; }
+</style>

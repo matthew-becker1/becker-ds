@@ -1,0 +1,207 @@
+---
+import Base from '../../layouts/Base.astro';
+---
+<Base title="Editorial">
+
+<div class="doc-page">
+
+  <header class="page-header">
+    <span class="page-label">Components</span>
+    <h1 class="page-title">Editorial</h1>
+    <p class="page-subtitle">Full editorial compositions — headline panels, pull quotes, kicker+headline lockups, and broadcast overlays. These are the presentation-layer components.</p>
+  </header>
+
+  <!-- HEADLINE LOCKUP -->
+  <section class="doc-section">
+    <span class="section-label">Variant</span>
+    <h2 class="section-title">Headline Lockup</h2>
+    <p class="section-body">The fundamental editorial unit. Kicker → headline → deck. The three-part hierarchy used across editorial panels, hero sections, and article headers.</p>
+
+    <div class="demo-stage demo-stage--tall">
+      <div class="headline-lockup">
+        <div class="hl-kicker">Power Hitters · 2024</div>
+        <h2 class="hl-headline">Who's Carrying<br />The Lineup</h2>
+        <p class="hl-deck">Three sluggers account for 61% of extra-base hits this month, a concentration not seen since the 2019 championship run.</p>
+        <div class="hl-byline">
+          <span class="hl-author">becker-ds editorial</span>
+          <span class="hl-sep">·</span>
+          <span class="hl-date">September 2024</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="spec-box">
+      <div class="spec-label">Hierarchy</div>
+      <pre><code>.hl-kicker   → mono, text-xs, uppercase, accent color
+.hl-headline → headline font, text-5xl, black weight, tight leading
+.hl-deck     → body, text-lg, text-2 color, relaxed leading
+.hl-byline   → body, text-xs, muted color</code></pre>
+    </div>
+  </section>
+
+  <!-- PULL QUOTE -->
+  <section class="doc-section">
+    <span class="section-label">Variant</span>
+    <h2 class="section-title">Pull Quote</h2>
+    <p class="section-body">An extracted quote or key insight displayed at display size. Left accent border in <code>--color-accent</code>. Used to break up long reads and anchor the reader's attention.</p>
+
+    <div class="demo-stage">
+      <blockquote class="pull-quote">
+        <p class="pq-text">"The power numbers are real — exit velocity doesn't lie. He's hitting the ball harder than anyone in this league right now."</p>
+        <cite class="pq-cite">— Analyst note, September 14 broadcast</cite>
+      </blockquote>
+    </div>
+  </section>
+
+  <!-- EDITORIAL PANEL -->
+  <section class="doc-section">
+    <span class="section-label">Variant</span>
+    <h2 class="section-title">Editorial Panel</h2>
+    <p class="section-body">Full editorial panel — used for story cards, longform preview tiles, and magazine-style layouts. Combines a kicker, headline, stats, and a visual accent bar.</p>
+
+    <div class="demo-stage">
+      <div class="editorial-panel">
+        <div class="ep-accent-bar"></div>
+        <div class="ep-content">
+          <div class="ep-kicker">Monthly Notebook</div>
+          <h3 class="ep-headline">The Case for Alonso at Cleanup</h3>
+          <p class="ep-body">A deeper look at lineup optimization, run expectancy, and why the traditional cleanup role still matters in a shift-free era.</p>
+          <div class="ep-stats">
+            <div class="ep-stat"><span class="ep-sv">46</span><span class="ep-sl">HR</span></div>
+            <div class="ep-stat"><span class="ep-sv">121</span><span class="ep-sl">RBI</span></div>
+            <div class="ep-stat"><span class="ep-sv">.893</span><span class="ep-sl">OPS</span></div>
+            <div class="ep-stat"><span class="ep-sv">138</span><span class="ep-sl">OPS+</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BROADCAST OVERLAY -->
+  <section class="doc-section">
+    <span class="section-label">Variant</span>
+    <h2 class="section-title">Broadcast Overlay</h2>
+    <p class="section-body">Lower-third style stat overlay. Used in slide decks, motion graphics, and as an accent element on data dashboards. Midnight Blueprint only — this component is intentionally locked to the dark theme.</p>
+
+    <div class="demo-stage" data-theme="midnight-blueprint" style="background:var(--color-bg); padding:var(--space-12)">
+      <div class="broadcast-lower-third">
+        <div class="blt-accent"></div>
+        <div class="blt-content">
+          <div class="blt-name">Pete Alonso</div>
+          <div class="blt-role">1B · New York Mets</div>
+        </div>
+        <div class="blt-stat">
+          <div class="blt-val">46</div>
+          <div class="blt-label">HOME RUNS</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MICROGRAPHIC -->
+  <section class="doc-section">
+    <span class="section-label">Variant</span>
+    <h2 class="section-title">Micrographics</h2>
+    <p class="section-body">Compact single-message data tiles. Each communicates one number with maximum visual clarity. Used in dashboards, slides, and sidebar columns.</p>
+
+    <div class="demo-stage">
+      <div class="micrographic-grid">
+        <div class="micrographic">
+          <div class="micro-icon">⟋</div>
+          <div class="micro-val">.342</div>
+          <div class="micro-label">AVG</div>
+        </div>
+        <div class="micrographic micro-positive">
+          <div class="micro-icon">↑</div>
+          <div class="micro-val">+.051</div>
+          <div class="micro-label">vs Last Season</div>
+        </div>
+        <div class="micrographic">
+          <div class="micro-icon">◎</div>
+          <div class="micro-val">162</div>
+          <div class="micro-label">wRC+</div>
+        </div>
+        <div class="micrographic micro-negative">
+          <div class="micro-icon">↓</div>
+          <div class="micro-val">-2.1</div>
+          <div class="micro-label">K Rate</div>
+        </div>
+        <div class="micrographic">
+          <div class="micro-icon">#</div>
+          <div class="micro-val">3</div>
+          <div class="micro-label">NL Rank</div>
+        </div>
+        <div class="micrographic">
+          <div class="micro-icon">◈</div>
+          <div class="micro-val">94.1</div>
+          <div class="micro-label">Exit Velo</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- VOICE GUIDANCE -->
+  <section class="doc-section">
+    <span class="section-label">Voice</span>
+    <h2 class="section-title">Editorial Voice Guidelines</h2>
+    <div class="rule-grid">
+      <div class="rule-card rule-card--do">
+        <span class="rule-badge">Do</span>
+        <p>Write kickers as category labels — "Power Hitters", "Season Review", "Pitching Report". Short nouns or noun phrases, not full sentences.</p>
+      </div>
+      <div class="rule-card rule-card--dont">
+        <span class="rule-badge">Don't</span>
+        <p>Use kickers as clickbait teases. The kicker frames the topic; the headline creates the tension.</p>
+      </div>
+      <div class="rule-card rule-card--do">
+        <span class="rule-badge">Do</span>
+        <p>Headlines should be declarative or questioning — "The Case for Alonso" or "Who's Carrying the Lineup?" Take a position.</p>
+      </div>
+      <div class="rule-card rule-card--dont">
+        <span class="rule-badge">Don't</span>
+        <p>Write vague deck copy. The deck should add information the headline didn't give — a specific number, a time frame, a comparison.</p>
+      </div>
+    </div>
+  </section>
+
+</div>
+</Base>
+
+<style is:global>
+.headline-lockup { max-width: 600px; }
+.hl-kicker { font-family: var(--font-mono); font-size: var(--text-xs); color: var(--color-accent); text-transform: uppercase; letter-spacing: 0.12em; margin-bottom: var(--space-4); }
+.hl-headline { font-family: var(--font-headline); font-size: clamp(40px, 6vw, 72px); font-weight: 900; color: var(--color-text); line-height: 1.05; margin: 0 0 var(--space-5); }
+.hl-deck { font-family: var(--font-body); font-size: var(--text-lg); color: var(--color-text-2); line-height: 1.6; margin: 0 0 var(--space-5); }
+.hl-byline { display: flex; gap: var(--space-2); font-family: var(--font-body); font-size: var(--text-xs); color: var(--color-text-muted); align-items: center; }
+.hl-sep { color: var(--color-border-strong); }
+.pull-quote { border-left: 4px solid var(--color-accent); margin: 0; padding: var(--space-6) var(--space-8); background: var(--color-surface); border-radius: 0 var(--radius-xl) var(--radius-xl) 0; }
+.pq-text { font-family: var(--font-headline); font-size: var(--text-2xl); font-weight: 400; color: var(--color-text); line-height: 1.4; margin: 0 0 var(--space-4); font-style: italic; }
+.pq-cite { font-family: var(--font-body); font-size: var(--text-sm); color: var(--color-text-muted); display: block; }
+.editorial-panel { background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius-xl); overflow: hidden; display: flex; }
+.ep-accent-bar { width: 6px; background: var(--color-accent); flex-shrink: 0; }
+.ep-content { padding: var(--space-6); flex: 1; }
+.ep-kicker { font-family: var(--font-mono); font-size: var(--text-xs); color: var(--color-accent); text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: var(--space-3); }
+.ep-headline { font-family: var(--font-headline); font-size: var(--text-2xl); font-weight: 700; color: var(--color-text); line-height: 1.2; margin: 0 0 var(--space-3); }
+.ep-body { font-family: var(--font-body); font-size: var(--text-sm); color: var(--color-text-2); line-height: 1.6; margin: 0 0 var(--space-5); }
+.ep-stats { display: flex; gap: var(--space-6); }
+.ep-stat { display: flex; flex-direction: column; gap: 3px; }
+.ep-sv { font-family: var(--font-mono); font-size: var(--text-xl); color: var(--color-data); line-height: 1; }
+.ep-sl { font-family: var(--font-mono); font-size: var(--text-2xs); color: var(--color-text-muted); text-transform: uppercase; letter-spacing: 0.1em; }
+.broadcast-lower-third { display: inline-flex; align-items: stretch; border-radius: var(--radius-md); overflow: hidden; box-shadow: 0 4px 20px rgba(0,0,0,0.4); }
+.blt-accent { width: 6px; background: var(--color-accent); }
+.blt-content { padding: var(--space-3) var(--space-5); background: var(--color-surface); border-right: 1px solid var(--color-border); }
+.blt-name { font-family: var(--font-headline); font-size: var(--text-lg); font-weight: 700; color: var(--color-text); line-height: 1.1; }
+.blt-role { font-family: var(--font-body); font-size: var(--text-xs); color: var(--color-text-muted); margin-top: 3px; }
+.blt-stat { padding: var(--space-3) var(--space-5); background: var(--color-elevated); display: flex; flex-direction: column; justify-content: center; }
+.blt-val { font-family: var(--font-mono); font-size: var(--text-xl); color: var(--color-data); line-height: 1; }
+.blt-label { font-family: var(--font-mono); font-size: var(--text-2xs); color: var(--color-text-muted); text-transform: uppercase; letter-spacing: 0.1em; margin-top: 3px; }
+.micrographic-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: var(--space-4); }
+.micrographic { background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius-lg); padding: var(--space-5); text-align: center; }
+.micro-icon { font-size: var(--text-xl); color: var(--color-text-muted); margin-bottom: var(--space-2); line-height: 1; }
+.micro-val { font-family: var(--font-mono); font-size: var(--text-2xl); color: var(--color-data); line-height: 1; margin-bottom: 4px; }
+.micro-label { font-family: var(--font-body); font-size: var(--text-xs); color: var(--color-text-muted); }
+.micro-positive .micro-val { color: var(--color-positive); }
+.micro-negative .micro-val { color: var(--color-negative); }
+.rule-grid { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-4); }
+@media (max-width: 600px) { .rule-grid { grid-template-columns: 1fr; } }
+</style>

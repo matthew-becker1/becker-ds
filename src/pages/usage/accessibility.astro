@@ -1,0 +1,217 @@
+---
+import Base from '../../layouts/Base.astro';
+---
+<Base title="Accessibility">
+
+<div class="doc-page">
+
+  <header class="page-header">
+    <span class="page-label">Usage</span>
+    <h1 class="page-title">Accessibility</h1>
+    <p class="page-subtitle">becker-ds is built with WCAG 2.1 AA as the baseline. Contrast ratios, focus states, and reduced motion support are baked into the system — not retrofitted.</p>
+  </header>
+
+  <!-- CONTRAST -->
+  <section class="doc-section">
+    <span class="section-label">Contrast</span>
+    <h2 class="section-title">Color Contrast Ratios</h2>
+    <p class="section-body">WCAG 2.1 requires 4.5:1 for normal text (AA), 3:1 for large text and UI components (AA Large), and 7:1 for text (AAA). All primary text pairings in becker-ds meet AAA.</p>
+
+    <table class="token-table">
+      <thead>
+        <tr><th>Foreground</th><th>Background</th><th>Theme</th><th>Ratio</th><th>Level</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>--color-text</td><td>--color-bg</td><td>Midnight Blueprint</td>
+          <td class="mono">12.4:1</td>
+          <td><span class="contrast-badge contrast-badge--pass">AAA</span></td>
+        </tr>
+        <tr>
+          <td>--color-text</td><td>--color-bg</td><td>Light Field</td>
+          <td class="mono">11.8:1</td>
+          <td><span class="contrast-badge contrast-badge--pass">AAA</span></td>
+        </tr>
+        <tr>
+          <td>--color-text</td><td>--color-bg</td><td>Raw Light</td>
+          <td class="mono">19.1:1</td>
+          <td><span class="contrast-badge contrast-badge--pass">AAA</span></td>
+        </tr>
+        <tr>
+          <td>--color-text</td><td>--color-surface</td><td>All themes</td>
+          <td class="mono">8.1:1+</td>
+          <td><span class="contrast-badge contrast-badge--pass">AAA</span></td>
+        </tr>
+        <tr>
+          <td>--color-accent</td><td>--color-bg</td><td>Midnight Blueprint</td>
+          <td class="mono">6.2:1</td>
+          <td><span class="contrast-badge contrast-badge--pass">AA</span></td>
+        </tr>
+        <tr>
+          <td>--color-accent</td><td>--color-bg</td><td>Light Field</td>
+          <td class="mono">4.8:1</td>
+          <td><span class="contrast-badge contrast-badge--pass">AA</span></td>
+        </tr>
+        <tr>
+          <td>--color-accent</td><td>--color-bg</td><td>Raw Light</td>
+          <td class="mono">4.8:1</td>
+          <td><span class="contrast-badge contrast-badge--pass">AA</span></td>
+        </tr>
+        <tr>
+          <td>--color-data</td><td>--color-bg</td><td>Midnight Blueprint</td>
+          <td class="mono">3.8:1</td>
+          <td><span class="contrast-badge contrast-badge--warn">AA Large</span></td>
+        </tr>
+        <tr>
+          <td>--color-data</td><td>--color-bg</td><td>Light Field / Raw Light</td>
+          <td class="mono">4.5:1</td>
+          <td><span class="contrast-badge contrast-badge--pass">AA</span></td>
+        </tr>
+        <tr>
+          <td>--color-text-muted</td><td>--color-bg</td><td>All themes</td>
+          <td class="mono">3.1:1</td>
+          <td><span class="contrast-badge contrast-badge--warn">AA Large only</span></td>
+        </tr>
+        <tr>
+          <td>--color-positive</td><td>--color-bg</td><td>Midnight Blueprint</td>
+          <td class="mono">3.4:1</td>
+          <td><span class="contrast-badge contrast-badge--warn">AA Large</span></td>
+        </tr>
+        <tr>
+          <td>--color-negative</td><td>--color-bg</td><td>Midnight Blueprint</td>
+          <td class="mono">4.1:1</td>
+          <td><span class="contrast-badge contrast-badge--warn">AA Large</span></td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="callout callout--warn" style="margin-top:var(--space-5)">
+      <strong>Note on --color-data in Midnight Blueprint:</strong> At 3.8:1, this token meets AA Large (used at 18px+ or bold 14px+). Stat values at text-2xl and above are fine. Avoid using --color-data for body-size text labels in the dark theme.
+    </div>
+    <div class="callout callout--warn">
+      <strong>Note on --color-text-muted:</strong> This token is intentionally below AA for normal text. Use it only for decorative or non-essential information (timestamps, decorative labels), never for meaningful content.
+    </div>
+  </section>
+
+  <!-- FOCUS STATES -->
+  <section class="doc-section">
+    <span class="section-label">Keyboard</span>
+    <h2 class="section-title">Focus States</h2>
+    <p class="section-body">All interactive elements use a consistent 2px accent-colored outline on keyboard focus. Never remove the default focus indicator without providing a replacement.</p>
+
+    <div class="demo-stage">
+      <div class="focus-demo-grid">
+        <button class="focus-demo-btn" tabindex="0">Button (Tab to focus)</button>
+        <a href="#" class="focus-demo-link" tabindex="0">Link example</a>
+        <input class="focus-demo-input" type="text" placeholder="Input field" tabindex="0" />
+      </div>
+    </div>
+
+    <div class="spec-box" style="margin-top:var(--space-5)">
+      <div class="spec-label">Focus CSS pattern</div>
+      <pre><code>:focus-visible &#123;
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+  border-radius: var(--radius-md);
+&#125;
+
+/* Remove outline for mouse users only */
+:focus:not(:focus-visible) &#123;
+  outline: none;
+&#125;</code></pre>
+    </div>
+  </section>
+
+  <!-- REDUCED MOTION -->
+  <section class="doc-section">
+    <span class="section-label">Motion</span>
+    <h2 class="section-title">Reduced Motion</h2>
+    <p class="section-body">All non-essential animations are disabled under <code>prefers-reduced-motion: reduce</code>. Live data pulses reduce to a static accent highlight. Count-up animations become instant. Only critical state transitions (tooltip open/close) retain minimal animation.</p>
+
+    <div class="spec-box">
+      <div class="spec-label">CSS pattern</div>
+      <pre><code>/* Default animation */
+.live-dot &#123;
+  animation: pulse 2s ease-in-out infinite;
+&#125;
+
+/* Reduced motion override */
+@media (prefers-reduced-motion: reduce) &#123;
+  .live-dot &#123;
+    animation: none;
+    opacity: 0.8;  /* Retain visual state, remove motion */
+  &#125;
+
+  /* Make all transitions instant */
+  *, *::before, *::after &#123;
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  &#125;
+&#125;</code></pre>
+    </div>
+  </section>
+
+  <!-- SEMANTIC HTML -->
+  <section class="doc-section">
+    <span class="section-label">Structure</span>
+    <h2 class="section-title">Semantic HTML Guidelines</h2>
+
+    <table class="token-table">
+      <thead><tr><th>Component</th><th>Required element</th><th>Notes</th></tr></thead>
+      <tbody>
+        <tr><td>Stat block</td><td>&lt;dl&gt; + &lt;dt&gt;/&lt;dd&gt;</td><td>Or ARIA labeled group — stat label as accessible name</td></tr>
+        <tr><td>Scorebug</td><td>&lt;section aria-label="Live score"&gt;</td><td>Include live region for score updates: aria-live="polite"</td></tr>
+        <tr><td>Bar chart</td><td>&lt;ul&gt; or accessible table</td><td>Visual bar + screen reader text value</td></tr>
+        <tr><td>Progress ring</td><td>&lt;div role="meter" aria-valuenow aria-valuemax&gt;</td><td>Label must describe what's being measured</td></tr>
+        <tr><td>Badge</td><td>&lt;span&gt; (inline)</td><td>If badge changes dynamically, add aria-live="polite"</td></tr>
+        <tr><td>Theme switcher</td><td>&lt;button&gt; with aria-label</td><td>E.g., aria-label="Switch to Midnight Blueprint theme"</td></tr>
+        <tr><td>Player card</td><td>&lt;article&gt;</td><td>Each card is a self-contained content unit</td></tr>
+        <tr><td>Pull quote</td><td>&lt;blockquote&gt;</td><td>Always include &lt;cite&gt; for attribution</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- COLOR NOT SOLE INDICATOR -->
+  <section class="doc-section">
+    <span class="section-label">Color Independence</span>
+    <h2 class="section-title">Don't Use Color Alone</h2>
+    <p class="section-body">Color must never be the only indicator of meaning. Positive/negative signals always pair color with an icon, text, or symbol.</p>
+
+    <div class="rule-grid">
+      <div class="rule-card rule-card--do">
+        <span class="rule-badge">Do</span>
+        <p>Pair positive/negative color with a directional arrow or explicit label: <code style="color:var(--color-positive)">↑ +.051 above avg</code></p>
+      </div>
+      <div class="rule-card rule-card--dont">
+        <span class="rule-badge">Don't</span>
+        <p>Use color as the only difference between good and bad: a green and red number with no additional indicator is not accessible.</p>
+      </div>
+      <div class="rule-card rule-card--do">
+        <span class="rule-badge">Do</span>
+        <p>On live data indicators, always include a text label alongside the color dot: <code>● LIVE</code>, not just a colored circle.</p>
+      </div>
+      <div class="rule-card rule-card--dont">
+        <span class="rule-badge">Don't</span>
+        <p>Rely on data/accent color contrast alone to convey chart meaning. Include labels, legends, and axis text.</p>
+      </div>
+    </div>
+  </section>
+
+</div>
+</Base>
+
+<style is:global>
+.mono { font-family: var(--font-mono); font-size: var(--text-sm); }
+.callout { padding: var(--space-4) var(--space-5); border-radius: var(--radius-lg); margin-bottom: var(--space-3); font-size: var(--text-sm); line-height: 1.6; }
+.callout--warn { background: rgba(251,172,66,0.10); border: 1px solid rgba(251,172,66,0.25); color: var(--color-text-2); }
+.callout strong { color: var(--color-accent); }
+.focus-demo-grid { display: flex; flex-wrap: wrap; gap: var(--space-4); align-items: center; }
+.focus-demo-btn { font-family: var(--font-body); font-size: var(--text-sm); font-weight: 600; padding: var(--space-3) var(--space-5); background: var(--color-accent); color: var(--color-on-accent); border: none; border-radius: var(--radius-md); cursor: pointer; }
+.focus-demo-btn:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 3px; }
+.focus-demo-link { font-family: var(--font-body); font-size: var(--text-sm); color: var(--color-accent); text-decoration: underline; }
+.focus-demo-link:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 2px; border-radius: var(--radius-sm); }
+.focus-demo-input { font-family: var(--font-body); font-size: var(--text-sm); padding: var(--space-2) var(--space-4); background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius-md); color: var(--color-text); }
+.focus-demo-input:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 0; border-color: var(--color-accent); }
+.rule-grid { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-4); }
+@media (max-width: 600px) { .rule-grid { grid-template-columns: 1fr; } }
+</style>

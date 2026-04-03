@@ -1,0 +1,230 @@
+---
+import Base from '../../layouts/Base.astro';
+---
+<Base title="Charts">
+
+<div class="doc-page">
+
+  <header class="page-header">
+    <span class="page-label">Components</span>
+    <h1 class="page-title">Charts</h1>
+    <p class="page-subtitle">Pure CSS data visualizations — bar charts, dot matrices, sparklines, and progress rings. No JavaScript charting libraries. All responsive, all themeable.</p>
+  </header>
+
+  <!-- BAR CHART -->
+  <section class="doc-section">
+    <span class="section-label">Variant</span>
+    <h2 class="section-title">Horizontal Bar Chart</h2>
+    <p class="section-body">Player or team comparison. Bars scale to max value in the dataset. Labels left, values right, bar in between.</p>
+
+    <div class="demo-stage">
+      <div class="chart-header">
+        <span class="chart-title">Home Runs — NL Leaders 2024</span>
+      </div>
+      <div class="bar-chart">
+        <div class="bar-row">
+          <span class="bar-name">Alonso</span>
+          <span class="bar-track"><span class="bar-fill" style="width:100%"><span class="bar-val">46</span></span></span>
+        </div>
+        <div class="bar-row">
+          <span class="bar-name">Stanton</span>
+          <span class="bar-track"><span class="bar-fill" style="width:84%"><span class="bar-val">39</span></span></span>
+        </div>
+        <div class="bar-row">
+          <span class="bar-name">Lindor</span>
+          <span class="bar-track"><span class="bar-fill" style="width:72%"><span class="bar-val">33</span></span></span>
+        </div>
+        <div class="bar-row">
+          <span class="bar-name">Nimmo</span>
+          <span class="bar-track"><span class="bar-fill" style="width:54%"><span class="bar-val">25</span></span></span>
+        </div>
+        <div class="bar-row">
+          <span class="bar-name">Vientos</span>
+          <span class="bar-track"><span class="bar-fill" style="width:48%"><span class="bar-val">22</span></span></span>
+        </div>
+      </div>
+    </div>
+
+    <div class="spec-box">
+      <div class="spec-label">Anatomy</div>
+      <pre><code>.bar-chart → container
+  .bar-row → one row per data point
+    .bar-name → left label (Inter, text-sm)
+    .bar-track → full-width track
+      .bar-fill → width = value / max * 100%
+        .bar-val → right-aligned value label</code></pre>
+    </div>
+  </section>
+
+  <!-- DOT MATRIX -->
+  <section class="doc-section">
+    <span class="section-label">Variant</span>
+    <h2 class="section-title">Dot Matrix</h2>
+    <p class="section-body">Categorical breakdown as a grid of dots. Each dot represents one unit. Good for "out of 100" displays, win-loss records, season breakdowns.</p>
+
+    <div class="demo-stage">
+      <div class="chart-header">
+        <span class="chart-title">Season Record — 87W / 75L</span>
+      </div>
+      <div class="dot-matrix">
+        <!-- 87 wins (positive), 75 losses (negative) -->
+        <!-- Wins first -->
+        <span class="dot dot--win" title="W"></span><span class="dot dot--win" title="W"></span><span class="dot dot--win" title="W"></span><span class="dot dot--win" title="W"></span><span class="dot dot--win" title="W"></span><span class="dot dot--win" title="W"></span><span class="dot dot--win" title="W"></span><span class="dot dot--win" title="W"></span><span class="dot dot--win" title="W"></span><span class="dot dot--win" title="W"></span>
+        <span class="dot dot--win" title="W"></span><span class="dot dot--win" title="W"></span><span class="dot dot--win" title="W"></span><span class="dot dot--win" title="W"></span><span class="dot dot--win" title="W"></span><span class="dot dot--win" title="W"></span><span class="dot dot--win" title="W"></span><span class="dot dot--win" title="W"></span><span class="dot dot--win" title="W"></span><span class="dot dot--win" title="W"></span>
+        <span class="dot dot--win" title="W"></span><span class="dot dot--win" title="W"></span><span class="dot dot--win" title="W"></span><span class="dot dot--win" title="W"></span><span class="dot dot--win" title="W"></span><span class="dot dot--win" title="W"></span><span class="dot dot--win" title="W"></span><span class="dot dot--win" title="W"></span><span class="dot dot--win" title="W"></span><span class="dot dot--win" title="W"></span>
+        <span class="dot dot--win" title="W"></span><span class="dot dot--win" title="W"></span><span class="dot dot--win" title="W"></span><span class="dot dot--win" title="W"></span><span class="dot dot--win" title="W"></span><span class="dot dot--win" title="W"></span><span class="dot dot--win" title="W"></span><span class="dot dot--win" title="W"></span><span class="dot dot--win" title="W"></span><span class="dot dot--win" title="W"></span>
+        <span class="dot dot--win" title="W"></span><span class="dot dot--win" title="W"></span><span class="dot dot--win" title="W"></span><span class="dot dot--win" title="W"></span><span class="dot dot--win" title="W"></span><span class="dot dot--win" title="W"></span><span class="dot dot--win" title="W"></span><span class="dot dot--win" title="W"></span><span class="dot dot--win" title="W"></span><span class="dot dot--win" title="W"></span>
+        <span class="dot dot--win" title="W"></span><span class="dot dot--win" title="W"></span><span class="dot dot--win" title="W"></span><span class="dot dot--win" title="W"></span><span class="dot dot--win" title="W"></span><span class="dot dot--win" title="W"></span><span class="dot dot--win" title="W"></span><span class="dot dot--win" title="W"></span><span class="dot dot--win" title="W"></span><span class="dot dot--win" title="W"></span>
+        <span class="dot dot--win" title="W"></span><span class="dot dot--win" title="W"></span><span class="dot dot--win" title="W"></span><span class="dot dot--win" title="W"></span><span class="dot dot--win" title="W"></span><span class="dot dot--win" title="W"></span><span class="dot dot--win" title="W"></span><span class="dot dot--win" title="W"></span><span class="dot dot--win" title="W"></span><span class="dot dot--win" title="W"></span>
+        <span class="dot dot--win" title="W"></span><span class="dot dot--win" title="W"></span><span class="dot dot--win" title="W"></span><span class="dot dot--win" title="W"></span><span class="dot dot--win" title="W"></span><span class="dot dot--win" title="W"></span><span class="dot dot--win" title="W"></span>
+        <!-- 75 losses -->
+        <span class="dot dot--loss" title="L"></span><span class="dot dot--loss" title="L"></span><span class="dot dot--loss" title="L"></span><span class="dot dot--loss" title="L"></span><span class="dot dot--loss" title="L"></span><span class="dot dot--loss" title="L"></span><span class="dot dot--loss" title="L"></span><span class="dot dot--loss" title="L"></span><span class="dot dot--loss" title="L"></span><span class="dot dot--loss" title="L"></span>
+        <span class="dot dot--loss" title="L"></span><span class="dot dot--loss" title="L"></span><span class="dot dot--loss" title="L"></span><span class="dot dot--loss" title="L"></span><span class="dot dot--loss" title="L"></span><span class="dot dot--loss" title="L"></span><span class="dot dot--loss" title="L"></span><span class="dot dot--loss" title="L"></span><span class="dot dot--loss" title="L"></span><span class="dot dot--loss" title="L"></span>
+        <span class="dot dot--loss" title="L"></span><span class="dot dot--loss" title="L"></span><span class="dot dot--loss" title="L"></span><span class="dot dot--loss" title="L"></span><span class="dot dot--loss" title="L"></span><span class="dot dot--loss" title="L"></span><span class="dot dot--loss" title="L"></span><span class="dot dot--loss" title="L"></span><span class="dot dot--loss" title="L"></span><span class="dot dot--loss" title="L"></span>
+        <span class="dot dot--loss" title="L"></span><span class="dot dot--loss" title="L"></span><span class="dot dot--loss" title="L"></span><span class="dot dot--loss" title="L"></span><span class="dot dot--loss" title="L"></span><span class="dot dot--loss" title="L"></span><span class="dot dot--loss" title="L"></span><span class="dot dot--loss" title="L"></span><span class="dot dot--loss" title="L"></span><span class="dot dot--loss" title="L"></span>
+        <span class="dot dot--loss" title="L"></span><span class="dot dot--loss" title="L"></span><span class="dot dot--loss" title="L"></span><span class="dot dot--loss" title="L"></span><span class="dot dot--loss" title="L"></span><span class="dot dot--loss" title="L"></span><span class="dot dot--loss" title="L"></span><span class="dot dot--loss" title="L"></span><span class="dot dot--loss" title="L"></span><span class="dot dot--loss" title="L"></span>
+        <span class="dot dot--loss" title="L"></span><span class="dot dot--loss" title="L"></span><span class="dot dot--loss" title="L"></span><span class="dot dot--loss" title="L"></span><span class="dot dot--loss" title="L"></span><span class="dot dot--loss" title="L"></span><span class="dot dot--loss" title="L"></span><span class="dot dot--loss" title="L"></span><span class="dot dot--loss" title="L"></span><span class="dot dot--loss" title="L"></span>
+        <span class="dot dot--loss" title="L"></span><span class="dot dot--loss" title="L"></span><span class="dot dot--loss" title="L"></span><span class="dot dot--loss" title="L"></span><span class="dot dot--loss" title="L"></span>
+      </div>
+      <div class="dot-legend">
+        <span class="legend-item"><span class="dot dot--win" style="display:inline-block"></span> Win (87)</span>
+        <span class="legend-item"><span class="dot dot--loss" style="display:inline-block"></span> Loss (75)</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROGRESS RING -->
+  <section class="doc-section">
+    <span class="section-label">Variant</span>
+    <h2 class="section-title">Progress Ring</h2>
+    <p class="section-body">Circular progress display. Best for single-metric gauges — strike rate, contact rate, performance vs a target. CSS-only using conic-gradient.</p>
+
+    <div class="demo-stage">
+      <div class="ring-demo-grid">
+        <div class="progress-ring-wrap">
+          <div class="progress-ring" style="--pct:72; --ring-color: var(--color-data)">
+            <div class="ring-inner">
+              <span class="ring-val">72%</span>
+              <span class="ring-label">Contact</span>
+            </div>
+          </div>
+        </div>
+        <div class="progress-ring-wrap">
+          <div class="progress-ring" style="--pct:38; --ring-color: var(--color-negative)">
+            <div class="ring-inner">
+              <span class="ring-val">38%</span>
+              <span class="ring-label">K Rate</span>
+            </div>
+          </div>
+        </div>
+        <div class="progress-ring-wrap">
+          <div class="progress-ring" style="--pct:89; --ring-color: var(--color-positive)">
+            <div class="ring-inner">
+              <span class="ring-val">89%</span>
+              <span class="ring-label">xBA</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SPARKLINE / TREND -->
+  <section class="doc-section">
+    <span class="section-label">Variant</span>
+    <h2 class="section-title">Trend Strip</h2>
+    <p class="section-body">Month-by-month or game-by-game trend as a series of vertical bars. Inline and compact — designed to sit beside a stat value, not stand alone.</p>
+
+    <div class="demo-stage">
+      <div class="trend-demo">
+        <div class="trend-header">
+          <span class="trend-stat">.342</span>
+          <span class="trend-label">Batting Average — Monthly</span>
+        </div>
+        <div class="trend-strip">
+          <div class="trend-bar-group">
+            <div class="trend-bar" style="height: 40%"><span class="trend-month">Mar</span></div>
+            <div class="trend-bar" style="height: 55%"><span class="trend-month">Apr</span></div>
+            <div class="trend-bar" style="height: 48%"><span class="trend-month">May</span></div>
+            <div class="trend-bar" style="height: 72%"><span class="trend-month">Jun</span></div>
+            <div class="trend-bar" style="height: 65%"><span class="trend-month">Jul</span></div>
+            <div class="trend-bar" style="height: 80%"><span class="trend-month">Aug</span></div>
+            <div class="trend-bar trend-bar--active" style="height: 100%"><span class="trend-month">Sep</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SPLIT TABLE -->
+  <section class="doc-section">
+    <span class="section-label">Variant</span>
+    <h2 class="section-title">Split Table</h2>
+    <p class="section-body">Classic baseball splits layout. Home vs away, vs LHP vs RHP, day vs night. Compact table with alternating row treatment.</p>
+
+    <div class="demo-stage">
+      <div class="chart-header">
+        <span class="chart-title">2024 Splits — Batting</span>
+      </div>
+      <table class="splits-table">
+        <thead>
+          <tr><th>Split</th><th>PA</th><th>AVG</th><th>OBP</th><th>SLG</th><th>OPS</th><th>HR</th></tr>
+        </thead>
+        <tbody>
+          <tr class="split-header-row"><td colspan="7">Home / Away</td></tr>
+          <tr><td>Home</td><td>312</td><td>.361</td><td>.434</td><td>.608</td><td>1.042</td><td>22</td></tr>
+          <tr><td>Away</td><td>298</td><td>.322</td><td>.401</td><td>.533</td><td>.934</td><td>18</td></tr>
+          <tr class="split-header-row"><td colspan="7">vs Handedness</td></tr>
+          <tr><td>vs LHP</td><td>186</td><td>.354</td><td>.428</td><td>.621</td><td>1.049</td><td>15</td></tr>
+          <tr><td>vs RHP</td><td>424</td><td>.336</td><td>.414</td><td>.568</td><td>.982</td><td>25</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+</div>
+</Base>
+
+<style is:global>
+.chart-header { margin-bottom: var(--space-4); }
+.chart-title { font-family: var(--font-headline); font-size: var(--text-md); font-weight: 600; color: var(--color-text); }
+.bar-chart { display: flex; flex-direction: column; gap: var(--space-2); }
+.bar-row { display: flex; align-items: center; gap: var(--space-3); }
+.bar-name { font-family: var(--font-body); font-size: var(--text-sm); color: var(--color-text-2); width: 70px; flex-shrink: 0; text-align: right; }
+.bar-track { flex: 1; height: 28px; background: var(--color-elevated); border-radius: var(--radius-sm); overflow: hidden; position: relative; }
+.bar-fill { display: flex; align-items: center; justify-content: flex-end; height: 100%; background: var(--color-data); border-radius: var(--radius-sm); transition: width 0.6s ease-out; padding-right: var(--space-2); }
+.bar-val { font-family: var(--font-mono); font-size: var(--text-xs); color: var(--color-surface); font-weight: 500; }
+.dot-matrix { display: flex; flex-wrap: wrap; gap: 4px; max-width: 480px; margin-bottom: var(--space-4); }
+.dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; }
+.dot--win { background: var(--color-positive); }
+.dot--loss { background: var(--color-negative); opacity: 0.5; }
+.dot-legend { display: flex; gap: var(--space-4); font-family: var(--font-mono); font-size: var(--text-xs); color: var(--color-text-muted); align-items: center; }
+.legend-item { display: flex; align-items: center; gap: 6px; }
+.ring-demo-grid { display: flex; gap: var(--space-8); justify-content: center; }
+.progress-ring-wrap { display: flex; flex-direction: column; align-items: center; gap: var(--space-3); }
+.progress-ring {
+  width: 96px; height: 96px;
+  border-radius: 50%;
+  background: conic-gradient(var(--ring-color) calc(var(--pct) * 1%), var(--color-elevated) 0);
+  display: flex; align-items: center; justify-content: center;
+}
+.ring-inner { width: 72px; height: 72px; border-radius: 50%; background: var(--color-surface); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; }
+.ring-val { font-family: var(--font-mono); font-size: var(--text-sm); font-weight: 500; color: var(--color-text); line-height: 1; }
+.ring-label { font-family: var(--font-mono); font-size: var(--text-2xs); color: var(--color-text-muted); text-transform: uppercase; letter-spacing: 0.05em; }
+.trend-demo { background: var(--color-elevated); border-radius: var(--radius-lg); padding: var(--space-5); }
+.trend-header { display: flex; align-items: baseline; gap: var(--space-3); margin-bottom: var(--space-4); }
+.trend-stat { font-family: var(--font-mono); font-size: var(--text-2xl); color: var(--color-data); }
+.trend-label { font-family: var(--font-body); font-size: var(--text-xs); color: var(--color-text-muted); }
+.trend-strip { overflow-x: auto; }
+.trend-bar-group { display: flex; align-items: flex-end; gap: var(--space-2); height: 80px; }
+.trend-bar { flex: 1; min-width: 24px; background: var(--color-data-subtle); border-radius: var(--radius-sm) var(--radius-sm) 0 0; position: relative; display: flex; justify-content: center; align-items: flex-end; transition: height 0.4s ease-out; }
+.trend-bar--active { background: var(--color-data); }
+.trend-month { font-family: var(--font-mono); font-size: var(--text-2xs); color: var(--color-text-muted); position: absolute; bottom: -16px; }
+.splits-table { width: 100%; border-collapse: collapse; font-family: var(--font-mono); font-size: var(--text-sm); }
+.splits-table th { text-align: right; padding: var(--space-2) var(--space-3); color: var(--color-text-muted); font-size: var(--text-xs); text-transform: uppercase; letter-spacing: 0.05em; border-bottom: 1px solid var(--color-border); }
+.splits-table th:first-child { text-align: left; }
+.splits-table td { text-align: right; padding: var(--space-2) var(--space-3); color: var(--color-text-2); border-bottom: 1px solid var(--color-border-subtle); }
+.splits-table td:first-child { text-align: left; color: var(--color-text); font-family: var(--font-body); }
+.splits-table tbody tr:hover td { background: var(--color-elevated); }
+.split-header-row td { background: var(--color-surface); color: var(--color-text-muted); font-family: var(--font-body); font-size: var(--text-xs); text-transform: uppercase; letter-spacing: 0.1em; padding: var(--space-2) var(--space-3); }
+</style>

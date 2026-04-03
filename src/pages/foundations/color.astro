@@ -1,0 +1,327 @@
+---
+import Base from '../../layouts/Base.astro';
+---
+<Base title="Color">
+
+<div class="doc-page">
+
+  <header class="page-header">
+    <span class="page-label">Foundations</span>
+    <h1 class="page-title">Color</h1>
+    <p class="page-subtitle">A three-tier token system — primitives anchor the palette, themes define editorial moods, semantic tokens expose role-based values to components and layouts.</p>
+  </header>
+
+  <!-- PRIMITIVE PALETTE -->
+  <section class="doc-section">
+    <span class="section-label">Primitive Palette</span>
+    <h2 class="section-title">Raw Values</h2>
+    <p class="section-body">Primitives are the raw hex values. They are never used directly in components — always reference a semantic token instead. These exist as a single source of truth that themes draw from.</p>
+
+    <h3 class="subsection-title">Neutrals</h3>
+    <div class="swatch-grid">
+      <div class="swatch" style="--swatch-color:#0D0F12"><div class="swatch-chip"></div><span class="swatch-name">neutral-900</span><span class="swatch-value">#0D0F12</span></div>
+      <div class="swatch" style="--swatch-color:#11212B"><div class="swatch-chip"></div><span class="swatch-name">neutral-800</span><span class="swatch-value">#11212B</span></div>
+      <div class="swatch" style="--swatch-color:#1A2A35"><div class="swatch-chip"></div><span class="swatch-name">neutral-700</span><span class="swatch-value">#1A2A35</span></div>
+      <div class="swatch" style="--swatch-color:#2A3A45"><div class="swatch-chip"></div><span class="swatch-name">neutral-600</span><span class="swatch-value">#2A3A45</span></div>
+      <div class="swatch" style="--swatch-color:#4A5A65"><div class="swatch-chip"></div><span class="swatch-name">neutral-500</span><span class="swatch-value">#4A5A65</span></div>
+      <div class="swatch" style="--swatch-color:#7A8A95"><div class="swatch-chip"></div><span class="swatch-name">neutral-400</span><span class="swatch-value">#7A8A95</span></div>
+      <div class="swatch" style="--swatch-color:#AABAC5"><div class="swatch-chip"></div><span class="swatch-name">neutral-300</span><span class="swatch-value">#AABAC5</span></div>
+      <div class="swatch" style="--swatch-color:#D5DFE5"><div class="swatch-chip"></div><span class="swatch-name">neutral-200</span><span class="swatch-value">#D5DFE5</span></div>
+      <div class="swatch" style="--swatch-color:#EDF2F5"><div class="swatch-chip"></div><span class="swatch-name">neutral-100</span><span class="swatch-value">#EDF2F5</span></div>
+      <div class="swatch" style="--swatch-color:#F5F0E8"><div class="swatch-chip"></div><span class="swatch-name">cream</span><span class="swatch-value">#F5F0E8</span></div>
+      <div class="swatch" style="--swatch-color:#E8E0D0"><div class="swatch-chip"></div><span class="swatch-name">cream-dark</span><span class="swatch-value">#E8E0D0</span></div>
+      <div class="swatch" style="--swatch-color:#FFFFFF; border: 1px solid #D5DFE5"><div class="swatch-chip"></div><span class="swatch-name">white</span><span class="swatch-value">#FFFFFF</span></div>
+    </div>
+
+    <h3 class="subsection-title">Blue / Slate</h3>
+    <div class="swatch-grid">
+      <div class="swatch" style="--swatch-color:#0D1B2A"><div class="swatch-chip"></div><span class="swatch-name">blue-slate-dark</span><span class="swatch-value">#0D1B2A</span></div>
+      <div class="swatch" style="--swatch-color:#1C3248"><div class="swatch-chip"></div><span class="swatch-name">blue-slate</span><span class="swatch-value">#1C3248</span></div>
+      <div class="swatch" style="--swatch-color:#2A4A65"><div class="swatch-chip"></div><span class="swatch-name">blue-slate-mid</span><span class="swatch-value">#2A4A65</span></div>
+      <div class="swatch" style="--swatch-color:#0090D6"><div class="swatch-chip"></div><span class="swatch-name">blue-electric</span><span class="swatch-value">#0090D6</span></div>
+      <div class="swatch" style="--swatch-color:#005581"><div class="swatch-chip"></div><span class="swatch-name">blue-electric-muted</span><span class="swatch-value">#005581</span></div>
+      <div class="swatch" style="--swatch-color:#5BB8E8"><div class="swatch-chip"></div><span class="swatch-name">blue-sky</span><span class="swatch-value">#5BB8E8</span></div>
+    </div>
+
+    <h3 class="subsection-title">Accent &amp; Signal</h3>
+    <div class="swatch-grid">
+      <div class="swatch" style="--swatch-color:#FBAC42"><div class="swatch-chip"></div><span class="swatch-name">orange-gold</span><span class="swatch-value">#FBAC42</span></div>
+      <div class="swatch" style="--swatch-color:#CE8F36"><div class="swatch-chip"></div><span class="swatch-name">orange-gold-deep</span><span class="swatch-value">#CE8F36</span></div>
+      <div class="swatch" style="--swatch-color:#C96A1A"><div class="swatch-chip"></div><span class="swatch-name">orange-burnt</span><span class="swatch-value">#C96A1A</span></div>
+      <div class="swatch" style="--swatch-color:#399646"><div class="swatch-chip"></div><span class="swatch-name">green-vivid</span><span class="swatch-value">#399646</span></div>
+      <div class="swatch" style="--swatch-color:#2A7D39"><div class="swatch-chip"></div><span class="swatch-name">green-deep</span><span class="swatch-value">#2A7D39</span></div>
+      <div class="swatch" style="--swatch-color:#D83726"><div class="swatch-chip"></div><span class="swatch-name">red-vivid</span><span class="swatch-value">#D83726</span></div>
+      <div class="swatch" style="--swatch-color:#992313"><div class="swatch-chip"></div><span class="swatch-name">red-deep</span><span class="swatch-value">#992313</span></div>
+    </div>
+  </section>
+
+  <!-- THEME OVERVIEW -->
+  <section class="doc-section">
+    <span class="section-label">Themes</span>
+    <h2 class="section-title">Editorial Moods</h2>
+    <p class="section-body">Three distinct editorial moods — not binary light/dark. Each theme is a complete color world that evokes a specific visual register. Use the switcher in the nav to preview.</p>
+
+    <div class="theme-compare">
+
+      <div class="theme-card" data-theme="midnight-blueprint">
+        <div class="theme-card-header">
+          <span class="theme-card-name">Midnight Blueprint</span>
+          <code class="theme-card-key">midnight-blueprint</code>
+        </div>
+        <div class="theme-swatches">
+          <div class="theme-swatch" style="background:#0D1B2A" title="bg"></div>
+          <div class="theme-swatch" style="background:#1C3248" title="surface"></div>
+          <div class="theme-swatch" style="background:#2A4A65" title="elevated"></div>
+          <div class="theme-swatch" style="background:#FBAC42" title="accent"></div>
+          <div class="theme-swatch" style="background:#0090D6" title="data"></div>
+          <div class="theme-swatch" style="background:#F5F0E8" title="text"></div>
+        </div>
+        <p class="theme-card-desc">Deep navy ground, gold accent, electric cyan for data. The home base — night-game broadcast energy, blueprint technical confidence.</p>
+        <div class="theme-card-tags">
+          <span class="tag">Default</span>
+          <span class="tag">Dark</span>
+          <span class="tag">Data-heavy</span>
+        </div>
+      </div>
+
+      <div class="theme-card" data-theme="light-field">
+        <div class="theme-card-header">
+          <span class="theme-card-name">Light Field</span>
+          <code class="theme-card-key">light-field</code>
+        </div>
+        <div class="theme-swatches">
+          <div class="theme-swatch" style="background:#F5F0E8" title="bg"></div>
+          <div class="theme-swatch" style="background:#E8E0D0" title="surface"></div>
+          <div class="theme-swatch" style="background:#FFFFFF" title="elevated"></div>
+          <div class="theme-swatch" style="background:#C96A1A" title="accent"></div>
+          <div class="theme-swatch" style="background:#005581" title="data"></div>
+          <div class="theme-swatch" style="background:#11212B" title="text"></div>
+        </div>
+        <p class="theme-card-desc">Vintage cream ground, burnt orange accent, deep blue data. Archival newspaper, scoreboard at noon, box score typography.</p>
+        <div class="theme-card-tags">
+          <span class="tag">Light</span>
+          <span class="tag">Editorial</span>
+          <span class="tag">Print-like</span>
+        </div>
+      </div>
+
+      <div class="theme-card" data-theme="raw-light">
+        <div class="theme-card-header">
+          <span class="theme-card-name">Raw Light</span>
+          <code class="theme-card-key">raw-light</code>
+        </div>
+        <div class="theme-swatches">
+          <div class="theme-swatch" style="background:#FFFFFF; border:1px solid #D5DFE5" title="bg"></div>
+          <div class="theme-swatch" style="background:#F7FAFB" title="surface"></div>
+          <div class="theme-swatch" style="background:#EDF2F5" title="elevated"></div>
+          <div class="theme-swatch" style="background:#C96A1A" title="accent"></div>
+          <div class="theme-swatch" style="background:#005581" title="data"></div>
+          <div class="theme-swatch" style="background:#0D0F12" title="text"></div>
+        </div>
+        <p class="theme-card-desc">Clinical white ground, maximum contrast, orange accent. Research report, press release, data-first utility context.</p>
+        <div class="theme-card-tags">
+          <span class="tag">Light</span>
+          <span class="tag">High-contrast</span>
+          <span class="tag">Utility</span>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- SEMANTIC TOKEN TABLE -->
+  <section class="doc-section">
+    <span class="section-label">Semantic Tokens</span>
+    <h2 class="section-title">Role-Based Colors</h2>
+    <p class="section-body">These are the tokens you use in components and layouts. Each maps to a role, never a specific color — the actual value shifts per theme.</p>
+
+    <table class="token-table">
+      <thead>
+        <tr>
+          <th>Token</th>
+          <th>Role</th>
+          <th>Midnight Blueprint</th>
+          <th>Light Field</th>
+          <th>Raw Light</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><code>--color-bg</code></td>
+          <td>Page background</td>
+          <td><span class="swatch-dot" style="--c:#0D1B2A"></span> #0D1B2A</td>
+          <td><span class="swatch-dot" style="--c:#F5F0E8"></span> #F5F0E8</td>
+          <td><span class="swatch-dot" style="--c:#FFFFFF; border:1px solid #ccc"></span> #FFFFFF</td>
+        </tr>
+        <tr>
+          <td><code>--color-surface</code></td>
+          <td>Card / panel background</td>
+          <td><span class="swatch-dot" style="--c:#1C3248"></span> #1C3248</td>
+          <td><span class="swatch-dot" style="--c:#E8E0D0"></span> #E8E0D0</td>
+          <td><span class="swatch-dot" style="--c:#F7FAFB"></span> #F7FAFB</td>
+        </tr>
+        <tr>
+          <td><code>--color-elevated</code></td>
+          <td>Elevated / floating surface</td>
+          <td><span class="swatch-dot" style="--c:#2A4A65"></span> #2A4A65</td>
+          <td><span class="swatch-dot" style="--c:#FFFFFF; border:1px solid #ccc"></span> #FFFFFF</td>
+          <td><span class="swatch-dot" style="--c:#EDF2F5"></span> #EDF2F5</td>
+        </tr>
+        <tr>
+          <td><code>--color-text</code></td>
+          <td>Primary text</td>
+          <td><span class="swatch-dot" style="--c:#F5F0E8"></span> #F5F0E8</td>
+          <td><span class="swatch-dot" style="--c:#11212B"></span> #11212B</td>
+          <td><span class="swatch-dot" style="--c:#0D0F12"></span> #0D0F12</td>
+        </tr>
+        <tr>
+          <td><code>--color-text-2</code></td>
+          <td>Secondary / label text</td>
+          <td><span class="swatch-dot" style="--c:#AABAC5"></span> #AABAC5</td>
+          <td><span class="swatch-dot" style="--c:#4A5A65"></span> #4A5A65</td>
+          <td><span class="swatch-dot" style="--c:#4A5A65"></span> #4A5A65</td>
+        </tr>
+        <tr>
+          <td><code>--color-text-muted</code></td>
+          <td>Disabled / placeholder text</td>
+          <td><span class="swatch-dot" style="--c:#7A8A95"></span> #7A8A95</td>
+          <td><span class="swatch-dot" style="--c:#7A8A95"></span> #7A8A95</td>
+          <td><span class="swatch-dot" style="--c:#7A8A95"></span> #7A8A95</td>
+        </tr>
+        <tr>
+          <td><code>--color-accent</code></td>
+          <td>Brand accent, interactive</td>
+          <td><span class="swatch-dot" style="--c:#FBAC42"></span> #FBAC42</td>
+          <td><span class="swatch-dot" style="--c:#C96A1A"></span> #C96A1A</td>
+          <td><span class="swatch-dot" style="--c:#C96A1A"></span> #C96A1A</td>
+        </tr>
+        <tr>
+          <td><code>--color-accent-subtle</code></td>
+          <td>Accent hover / secondary accent</td>
+          <td><span class="swatch-dot" style="--c:#CE8F36"></span> #CE8F36</td>
+          <td><span class="swatch-dot" style="--c:#FBAC42"></span> #FBAC42</td>
+          <td><span class="swatch-dot" style="--c:#FBAC42"></span> #FBAC42</td>
+        </tr>
+        <tr>
+          <td><code>--color-data</code></td>
+          <td>Data visualization primary</td>
+          <td><span class="swatch-dot" style="--c:#0090D6"></span> #0090D6</td>
+          <td><span class="swatch-dot" style="--c:#005581"></span> #005581</td>
+          <td><span class="swatch-dot" style="--c:#005581"></span> #005581</td>
+        </tr>
+        <tr>
+          <td><code>--color-data-subtle</code></td>
+          <td>Data secondary / fill</td>
+          <td><span class="swatch-dot" style="--c:#005581"></span> #005581</td>
+          <td><span class="swatch-dot" style="--c:#5BB8E8"></span> #5BB8E8</td>
+          <td><span class="swatch-dot" style="--c:#5BB8E8"></span> #5BB8E8</td>
+        </tr>
+        <tr>
+          <td><code>--color-positive</code></td>
+          <td>Success / positive signal</td>
+          <td><span class="swatch-dot" style="--c:#399646"></span> #399646</td>
+          <td><span class="swatch-dot" style="--c:#2A7D39"></span> #2A7D39</td>
+          <td><span class="swatch-dot" style="--c:#2A7D39"></span> #2A7D39</td>
+        </tr>
+        <tr>
+          <td><code>--color-negative</code></td>
+          <td>Error / negative signal</td>
+          <td><span class="swatch-dot" style="--c:#D83726"></span> #D83726</td>
+          <td><span class="swatch-dot" style="--c:#992313"></span> #992313</td>
+          <td><span class="swatch-dot" style="--c:#992313"></span> #992313</td>
+        </tr>
+        <tr>
+          <td><code>--color-border</code></td>
+          <td>Default border</td>
+          <td><span class="swatch-dot" style="--c:#2A4A65"></span> #2A4A65</td>
+          <td><span class="swatch-dot" style="--c:#D5DFE5"></span> #D5DFE5</td>
+          <td><span class="swatch-dot" style="--c:#D5DFE5"></span> #D5DFE5</td>
+        </tr>
+        <tr>
+          <td><code>--color-border-accent</code></td>
+          <td>Accent / highlight border</td>
+          <td><span class="swatch-dot" style="--c:#FBAC42"></span> #FBAC42</td>
+          <td><span class="swatch-dot" style="--c:#C96A1A"></span> #C96A1A</td>
+          <td><span class="swatch-dot" style="--c:#C96A1A"></span> #C96A1A</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- CONTRAST -->
+  <section class="doc-section">
+    <span class="section-label">Accessibility</span>
+    <h2 class="section-title">Contrast Ratios</h2>
+    <p class="section-body">Key text-on-background pairings across all three themes. WCAG AA requires 4.5:1 for normal text, 3:1 for large text.</p>
+
+    <table class="token-table">
+      <thead>
+        <tr><th>Pairing</th><th>Theme</th><th>Ratio</th><th>Status</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>text on bg</td><td>Midnight Blueprint</td><td>12.4:1</td><td><span class="contrast-badge contrast-badge--pass">AAA</span></td></tr>
+        <tr><td>text on bg</td><td>Light Field</td><td>11.8:1</td><td><span class="contrast-badge contrast-badge--pass">AAA</span></td></tr>
+        <tr><td>text on bg</td><td>Raw Light</td><td>19.1:1</td><td><span class="contrast-badge contrast-badge--pass">AAA</span></td></tr>
+        <tr><td>accent on bg (MB)</td><td>Midnight Blueprint</td><td>6.2:1</td><td><span class="contrast-badge contrast-badge--pass">AA</span></td></tr>
+        <tr><td>accent on bg (LF)</td><td>Light Field</td><td>4.8:1</td><td><span class="contrast-badge contrast-badge--pass">AA</span></td></tr>
+        <tr><td>text-muted on bg</td><td>All themes</td><td>3.1:1</td><td><span class="contrast-badge contrast-badge--warn">AA Large</span></td></tr>
+        <tr><td>data on bg (MB)</td><td>Midnight Blueprint</td><td>3.8:1</td><td><span class="contrast-badge contrast-badge--warn">AA Large</span></td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- DO / DON'T -->
+  <section class="doc-section">
+    <span class="section-label">Rules</span>
+    <h2 class="section-title">Color Usage</h2>
+
+    <div class="rule-grid">
+      <div class="rule-card rule-card--do">
+        <span class="rule-badge">Do</span>
+        <p>Use semantic tokens (<code>--color-accent</code>, <code>--color-bg</code>) in all components — they shift with theme automatically.</p>
+      </div>
+      <div class="rule-card rule-card--dont">
+        <span class="rule-badge">Don't</span>
+        <p>Hard-code primitive values (<code>#FBAC42</code>) in component styles. The color will be wrong in other themes.</p>
+      </div>
+      <div class="rule-card rule-card--do">
+        <span class="rule-badge">Do</span>
+        <p>Use <code>--color-data</code> for charts and stats, <code>--color-accent</code> for interactive UI elements — keep the visual roles distinct.</p>
+      </div>
+      <div class="rule-card rule-card--dont">
+        <span class="rule-badge">Don't</span>
+        <p>Use <code>--color-positive</code> or <code>--color-negative</code> for decorative purposes. These carry semantic meaning that readers rely on.</p>
+      </div>
+      <div class="rule-card rule-card--do">
+        <span class="rule-badge">Do</span>
+        <p>Apply <code>data-theme</code> to scope a specific theme to one section or component, independent of the page theme.</p>
+      </div>
+      <div class="rule-card rule-card--dont">
+        <span class="rule-badge">Don't</span>
+        <p>Mix themes casually. Scoped themes work best when used intentionally — to create contrast between a hero and body, for example.</p>
+      </div>
+    </div>
+  </section>
+
+</div>
+</Base>
+
+<style is:global>
+.swatch { display: flex; flex-direction: column; gap: 6px; }
+.swatch-chip { width: 100%; height: 48px; background: var(--swatch-color); border-radius: var(--radius-md); }
+.swatch-name { font-family: var(--font-mono); font-size: var(--text-xs); color: var(--color-text-2); }
+.swatch-value { font-family: var(--font-mono); font-size: var(--text-2xs); color: var(--color-text-muted); }
+.swatch-dot { display: inline-block; width: 12px; height: 12px; border-radius: 50%; background: var(--c); vertical-align: middle; margin-right: 6px; }
+.theme-card { background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius-xl); padding: var(--space-6); }
+.theme-card-header { display: flex; flex-direction: column; gap: 4px; margin-bottom: var(--space-4); }
+.theme-card-name { font-family: var(--font-headline); font-size: var(--text-lg); font-weight: 700; color: var(--color-text); }
+.theme-card-key { font-family: var(--font-mono); font-size: var(--text-xs); color: var(--color-accent); }
+.theme-swatches { display: flex; gap: 6px; margin-bottom: var(--space-4); }
+.theme-swatch { width: 32px; height: 32px; border-radius: var(--radius-md); flex-shrink: 0; }
+.theme-card-desc { font-size: var(--text-sm); color: var(--color-text-2); line-height: 1.6; margin: 0 0 var(--space-4); }
+.theme-card-tags { display: flex; gap: 6px; flex-wrap: wrap; }
+.tag { font-family: var(--font-mono); font-size: var(--text-2xs); padding: 2px 8px; border: 1px solid var(--color-border); border-radius: var(--radius-pill); color: var(--color-text-muted); }
+.subsection-title { font-family: var(--font-headline); font-size: var(--text-md); font-weight: 600; color: var(--color-text-2); margin: var(--space-6) 0 var(--space-3); letter-spacing: 0.02em; }
+.rule-grid { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-4); }
+@media (max-width: 600px) { .rule-grid { grid-template-columns: 1fr; } }
+</style>

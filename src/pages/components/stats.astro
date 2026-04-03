@@ -1,0 +1,206 @@
+---
+import Base from '../../layouts/Base.astro';
+---
+<Base title="Stats">
+
+<div class="doc-page">
+
+  <header class="page-header">
+    <span class="page-label">Components</span>
+    <h1 class="page-title">Stats</h1>
+    <p class="page-subtitle">Stat components translate numbers into editorial moments. Three variants — stat block, stat row, and stat comparison — each with full theme and state coverage.</p>
+  </header>
+
+  <!-- STAT BLOCK -->
+  <section class="doc-section">
+    <span class="section-label">Variant</span>
+    <h2 class="section-title">Stat Block</h2>
+    <p class="section-body">The primary stat display. A labeled metric with optional context line. Use for hero stats, featured leaderboard entries, and above-the-fold callouts.</p>
+
+    <div class="demo-stage">
+      <div class="stat-grid-demo">
+        <div class="stat-block">
+          <div class="stat-label">Batting Average</div>
+          <div class="stat-value">.342</div>
+          <div class="stat-context">League avg .248 · +.094</div>
+        </div>
+        <div class="stat-block">
+          <div class="stat-label">Home Runs</div>
+          <div class="stat-value">32</div>
+          <div class="stat-context">NL rank #3</div>
+        </div>
+        <div class="stat-block">
+          <div class="stat-label">OPS+</div>
+          <div class="stat-value stat-value--large">148</div>
+          <div class="stat-context positive">↑ 12 pts from last season</div>
+        </div>
+        <div class="stat-block">
+          <div class="stat-label">ERA</div>
+          <div class="stat-value stat-value--negative">4.12</div>
+          <div class="stat-context negative">↓ 0.8 from prior year</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="spec-box">
+      <div class="spec-label">HTML</div>
+      <pre><code>&lt;div class="stat-block"&gt;
+  &lt;div class="stat-label"&gt;Batting Average&lt;/div&gt;
+  &lt;div class="stat-value"&gt;.342&lt;/div&gt;
+  &lt;div class="stat-context"&gt;League avg .248 · +.094&lt;/div&gt;
+&lt;/div&gt;</code></pre>
+    </div>
+  </section>
+
+  <!-- STAT ROW -->
+  <section class="doc-section">
+    <span class="section-label">Variant</span>
+    <h2 class="section-title">Stat Row</h2>
+    <p class="section-body">Compact single-line format. Used in tables, player cards, and dense stat grids where vertical space is limited.</p>
+
+    <div class="demo-stage">
+      <div class="stat-row-list">
+        <div class="stat-row">
+          <span class="stat-row-label">AVG</span>
+          <span class="stat-row-bar-wrap"><span class="stat-row-bar" style="width: 68%"></span></span>
+          <span class="stat-row-val">.342</span>
+        </div>
+        <div class="stat-row">
+          <span class="stat-row-label">OBP</span>
+          <span class="stat-row-bar-wrap"><span class="stat-row-bar" style="width: 74%"></span></span>
+          <span class="stat-row-val">.418</span>
+        </div>
+        <div class="stat-row">
+          <span class="stat-row-label">SLG</span>
+          <span class="stat-row-bar-wrap"><span class="stat-row-bar" style="width: 54%"></span></span>
+          <span class="stat-row-val">.571</span>
+        </div>
+        <div class="stat-row">
+          <span class="stat-row-label">OPS</span>
+          <span class="stat-row-bar-wrap"><span class="stat-row-bar" style="width: 82%"></span></span>
+          <span class="stat-row-val">.989</span>
+        </div>
+        <div class="stat-row">
+          <span class="stat-row-label">wRC+</span>
+          <span class="stat-row-bar-wrap"><span class="stat-row-bar" style="width: 78%"></span></span>
+          <span class="stat-row-val">162</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STAT COMPARISON -->
+  <section class="doc-section">
+    <span class="section-label">Variant</span>
+    <h2 class="section-title">Stat Comparison</h2>
+    <p class="section-body">Two-column head-to-head format. Player vs player, team vs team, current vs prior season. The central divider holds the stat label.</p>
+
+    <div class="demo-stage">
+      <div class="stat-comparison">
+        <div class="comp-side comp-side--left">
+          <div class="comp-name">Pete Alonso</div>
+          <div class="comp-val">40</div>
+        </div>
+        <div class="comp-label">HR</div>
+        <div class="comp-side comp-side--right">
+          <div class="comp-name">Bryce Harper</div>
+          <div class="comp-val">34</div>
+        </div>
+      </div>
+      <div class="stat-comparison" style="margin-top:var(--space-4)">
+        <div class="comp-side comp-side--left">
+          <div class="comp-name">This Season</div>
+          <div class="comp-val" style="color:var(--color-positive)">.342</div>
+        </div>
+        <div class="comp-label">AVG</div>
+        <div class="comp-side comp-side--right">
+          <div class="comp-name">Last Season</div>
+          <div class="comp-val" style="color:var(--color-text-muted)">.291</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- THEME MATRIX -->
+  <section class="doc-section">
+    <span class="section-label">Themes</span>
+    <h2 class="section-title">All Three Themes</h2>
+
+    <div class="theme-matrix">
+      <div class="tm-col" data-theme="midnight-blueprint">
+        <div class="tm-header">Midnight Blueprint</div>
+        <div class="stat-block" style="background:var(--color-surface); padding:var(--space-5); border-radius:var(--radius-lg)">
+          <div class="stat-label">OPS+</div>
+          <div class="stat-value">148</div>
+          <div class="stat-context positive">↑ Elite territory</div>
+        </div>
+      </div>
+      <div class="tm-col" data-theme="light-field">
+        <div class="tm-header">Light Field</div>
+        <div class="stat-block" style="background:var(--color-surface); padding:var(--space-5); border-radius:var(--radius-lg)">
+          <div class="stat-label">OPS+</div>
+          <div class="stat-value">148</div>
+          <div class="stat-context positive">↑ Elite territory</div>
+        </div>
+      </div>
+      <div class="tm-col" data-theme="raw-light">
+        <div class="tm-header">Raw Light</div>
+        <div class="stat-block" style="background:var(--color-surface); padding:var(--space-5); border-radius:var(--radius-lg)">
+          <div class="stat-label">OPS+</div>
+          <div class="stat-value">148</div>
+          <div class="stat-context positive">↑ Elite territory</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ANATOMY -->
+  <section class="doc-section">
+    <span class="section-label">Anatomy</span>
+    <h2 class="section-title">Token Specs</h2>
+
+    <table class="token-table">
+      <thead><tr><th>Element</th><th>Token</th><th>Notes</th></tr></thead>
+      <tbody>
+        <tr><td>Label</td><td><code>--font-mono / --text-xs / --color-text-muted</code></td><td>Uppercase, 0.1em letter spacing</td></tr>
+        <tr><td>Value</td><td><code>--font-mono / --text-3xl / --color-data</code></td><td>Tabular, no letter spacing</td></tr>
+        <tr><td>Context</td><td><code>--font-body / --text-xs / --color-text-muted</code></td><td>Optional — positive/negative color overrides</td></tr>
+        <tr><td>Bar fill</td><td><code>--color-data</code></td><td>Width = % of max in the group</td></tr>
+        <tr><td>Positive</td><td><code>--color-positive</code></td><td>Context line only — not the main value</td></tr>
+        <tr><td>Negative</td><td><code>--color-negative</code></td><td>Context line only — not the main value</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+</div>
+</Base>
+
+<style is:global>
+.stat-grid-demo { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--space-4); }
+@media (max-width: 768px) { .stat-grid-demo { grid-template-columns: 1fr 1fr; } }
+.stat-block { display: flex; flex-direction: column; gap: 4px; padding: var(--space-5); background: var(--color-surface); border-radius: var(--radius-lg); border: 1px solid var(--color-border); }
+.stat-label { font-family: var(--font-mono); font-size: var(--text-xs); color: var(--color-text-muted); text-transform: uppercase; letter-spacing: 0.1em; }
+.stat-value { font-family: var(--font-mono); font-size: var(--text-3xl); font-weight: 400; color: var(--color-data); line-height: 1.1; }
+.stat-value--large { font-size: var(--text-4xl); }
+.stat-value--negative { color: var(--color-negative); }
+.stat-context { font-family: var(--font-body); font-size: var(--text-xs); color: var(--color-text-muted); }
+.stat-context.positive { color: var(--color-positive); }
+.stat-context.negative { color: var(--color-negative); }
+.stat-row-list { display: flex; flex-direction: column; gap: var(--space-2); max-width: 400px; }
+.stat-row { display: flex; align-items: center; gap: var(--space-3); }
+.stat-row-label { font-family: var(--font-mono); font-size: var(--text-xs); color: var(--color-text-muted); width: 40px; text-transform: uppercase; letter-spacing: 0.05em; }
+.stat-row-bar-wrap { flex: 1; height: 6px; background: var(--color-elevated); border-radius: var(--radius-sm); overflow: hidden; }
+.stat-row-bar { display: block; height: 100%; background: var(--color-data); border-radius: var(--radius-sm); }
+.stat-row-val { font-family: var(--font-mono); font-size: var(--text-sm); color: var(--color-text); width: 40px; text-align: right; }
+.stat-comparison { display: flex; align-items: center; gap: 0; background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius-lg); overflow: hidden; }
+.comp-side { flex: 1; padding: var(--space-5); }
+.comp-side--left { text-align: right; }
+.comp-side--right { text-align: left; }
+.comp-name { font-family: var(--font-body); font-size: var(--text-xs); color: var(--color-text-muted); margin-bottom: 4px; }
+.comp-val { font-family: var(--font-mono); font-size: var(--text-3xl); font-weight: 400; color: var(--color-text); line-height: 1; }
+.comp-label { font-family: var(--font-mono); font-size: var(--text-xs); color: var(--color-text-muted); text-transform: uppercase; letter-spacing: 0.1em; padding: 0 var(--space-4); border-left: 1px solid var(--color-border); border-right: 1px solid var(--color-border); }
+.theme-matrix { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-6); }
+@media (max-width: 768px) { .theme-matrix { grid-template-columns: 1fr; } }
+.tm-col { border-radius: var(--radius-xl); overflow: hidden; border: 1px solid var(--color-border); background: var(--color-bg); }
+.tm-header { font-family: var(--font-mono); font-size: var(--text-xs); color: var(--color-text-muted); padding: var(--space-3) var(--space-5); border-bottom: 1px solid var(--color-border); text-transform: uppercase; letter-spacing: 0.08em; }
+</style>

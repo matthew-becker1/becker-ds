@@ -1,0 +1,219 @@
+---
+import Base from '../../layouts/Base.astro';
+---
+<Base title="Spacing">
+
+<div class="doc-page">
+
+  <header class="page-header">
+    <span class="page-label">Foundations</span>
+    <h1 class="page-title">Spacing &amp; Radius</h1>
+    <p class="page-subtitle">An 8-point spacing system with 17 named steps. Consistent spatial rhythm across components, layouts, and typography. Radius tokens calibrated for each surface elevation.</p>
+  </header>
+
+  <!-- SPACING SCALE -->
+  <section class="doc-section">
+    <span class="section-label">Scale</span>
+    <h2 class="section-title">Spacing Scale</h2>
+    <p class="section-body">All spacing tokens are multiples of 4px. The base unit is 4px; the primary design unit is 8px. Use the closest named token — don't reach for arbitrary pixel values.</p>
+
+    <div class="space-scale">
+      <div class="space-row">
+        <div class="space-meta"><code>--space-0</code><span>0px</span></div>
+        <div class="space-bar-wrap"><div class="space-bar" style="width:0px; min-width:2px; background:var(--color-border)"></div></div>
+      </div>
+      <div class="space-row">
+        <div class="space-meta"><code>--space-1</code><span>4px</span></div>
+        <div class="space-bar-wrap"><div class="space-bar" style="width:4px"></div></div>
+      </div>
+      <div class="space-row">
+        <div class="space-meta"><code>--space-2</code><span>8px</span></div>
+        <div class="space-bar-wrap"><div class="space-bar" style="width:8px"></div></div>
+      </div>
+      <div class="space-row">
+        <div class="space-meta"><code>--space-3</code><span>12px</span></div>
+        <div class="space-bar-wrap"><div class="space-bar" style="width:12px"></div></div>
+      </div>
+      <div class="space-row">
+        <div class="space-meta"><code>--space-4</code><span>16px</span></div>
+        <div class="space-bar-wrap"><div class="space-bar" style="width:16px"></div></div>
+      </div>
+      <div class="space-row">
+        <div class="space-meta"><code>--space-5</code><span>20px</span></div>
+        <div class="space-bar-wrap"><div class="space-bar" style="width:20px"></div></div>
+      </div>
+      <div class="space-row">
+        <div class="space-meta"><code>--space-6</code><span>24px</span></div>
+        <div class="space-bar-wrap"><div class="space-bar" style="width:24px"></div></div>
+      </div>
+      <div class="space-row">
+        <div class="space-meta"><code>--space-8</code><span>32px</span></div>
+        <div class="space-bar-wrap"><div class="space-bar" style="width:32px"></div></div>
+      </div>
+      <div class="space-row">
+        <div class="space-meta"><code>--space-10</code><span>40px</span></div>
+        <div class="space-bar-wrap"><div class="space-bar" style="width:40px"></div></div>
+      </div>
+      <div class="space-row">
+        <div class="space-meta"><code>--space-12</code><span>48px</span></div>
+        <div class="space-bar-wrap"><div class="space-bar" style="width:48px"></div></div>
+      </div>
+      <div class="space-row">
+        <div class="space-meta"><code>--space-16</code><span>64px</span></div>
+        <div class="space-bar-wrap"><div class="space-bar" style="width:64px"></div></div>
+      </div>
+      <div class="space-row">
+        <div class="space-meta"><code>--space-20</code><span>80px</span></div>
+        <div class="space-bar-wrap"><div class="space-bar" style="width:80px"></div></div>
+      </div>
+      <div class="space-row">
+        <div class="space-meta"><code>--space-24</code><span>96px</span></div>
+        <div class="space-bar-wrap"><div class="space-bar" style="width:96px"></div></div>
+      </div>
+      <div class="space-row">
+        <div class="space-meta"><code>--space-32</code><span>128px</span></div>
+        <div class="space-bar-wrap"><div class="space-bar" style="width:128px"></div></div>
+      </div>
+      <div class="space-row">
+        <div class="space-meta"><code>--space-40</code><span>160px</span></div>
+        <div class="space-bar-wrap"><div class="space-bar" style="width:160px"></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- USAGE GUIDE -->
+  <section class="doc-section">
+    <span class="section-label">Guide</span>
+    <h2 class="section-title">When to Use Each Step</h2>
+    <table class="token-table">
+      <thead><tr><th>Token</th><th>Value</th><th>Typical use</th></tr></thead>
+      <tbody>
+        <tr><td><code>--space-1</code></td><td>4px</td><td>Icon-to-label gap, badge padding, hairline separators</td></tr>
+        <tr><td><code>--space-2</code></td><td>8px</td><td>Inline element gap, tight label padding, chip spacing</td></tr>
+        <tr><td><code>--space-3</code></td><td>12px</td><td>Button vertical padding, compact card padding</td></tr>
+        <tr><td><code>--space-4</code></td><td>16px</td><td>Standard component padding, form field height</td></tr>
+        <tr><td><code>--space-6</code></td><td>24px</td><td>Card padding, section gap, nav height padding</td></tr>
+        <tr><td><code>--space-8</code></td><td>32px</td><td>Page horizontal padding, between-component gap</td></tr>
+        <tr><td><code>--space-10</code></td><td>40px</td><td>Section vertical padding</td></tr>
+        <tr><td><code>--space-12</code></td><td>48px</td><td>Large section gap, hero padding</td></tr>
+        <tr><td><code>--space-16</code></td><td>64px</td><td>Section-to-section rhythm on doc pages</td></tr>
+        <tr><td><code>--space-20+</code></td><td>80–256px</td><td>Page-level vertical rhythm, hero heights</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- 8PT GRID -->
+  <section class="doc-section">
+    <span class="section-label">Grid</span>
+    <h2 class="section-title">8-Point Grid</h2>
+    <p class="section-body">All spatial decisions snap to the 8-point grid. The 4px unit exists for fine-tuning within components — icon gaps, badge paddings, hairline insets. Use it sparingly.</p>
+
+    <div class="grid-demo">
+      <div class="grid-vis">
+        <div class="grid-unit g8">8</div>
+        <div class="grid-unit g16">16</div>
+        <div class="grid-unit g24">24</div>
+        <div class="grid-unit g32">32</div>
+        <div class="grid-unit g48">48</div>
+        <div class="grid-unit g64">64</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- RADIUS -->
+  <section class="doc-section">
+    <span class="section-label">Radius</span>
+    <h2 class="section-title">Border Radius</h2>
+    <p class="section-body">Radius calibrated to surface elevation. Sharp for large backgrounds and dividers, rounder for interactive components, pill for tags and badges.</p>
+
+    <div class="radius-demo">
+      <div class="radius-item">
+        <div class="radius-chip" style="border-radius:var(--radius-none)"></div>
+        <code>--radius-none</code>
+        <span>0px · Backgrounds, dividers, full-bleed</span>
+      </div>
+      <div class="radius-item">
+        <div class="radius-chip" style="border-radius:var(--radius-sm)"></div>
+        <code>--radius-sm</code>
+        <span>2px · Tight contexts, grid cells</span>
+      </div>
+      <div class="radius-item">
+        <div class="radius-chip" style="border-radius:var(--radius-md)"></div>
+        <code>--radius-md</code>
+        <span>4px · Buttons, inputs, chips</span>
+      </div>
+      <div class="radius-item">
+        <div class="radius-chip" style="border-radius:var(--radius-lg)"></div>
+        <code>--radius-lg</code>
+        <span>8px · Cards, dropdowns, panels</span>
+      </div>
+      <div class="radius-item">
+        <div class="radius-chip" style="border-radius:var(--radius-xl)"></div>
+        <code>--radius-xl</code>
+        <span>12px · Large cards, modals</span>
+      </div>
+      <div class="radius-item">
+        <div class="radius-chip" style="border-radius:var(--radius-2xl)"></div>
+        <code>--radius-2xl</code>
+        <span>16px · Hero panels, feature cards</span>
+      </div>
+      <div class="radius-item">
+        <div class="radius-chip" style="border-radius:var(--radius-pill); width:80px"></div>
+        <code>--radius-pill</code>
+        <span>9999px · Tags, badges, status pills</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- DO / DON'T -->
+  <section class="doc-section">
+    <span class="section-label">Rules</span>
+    <h2 class="section-title">Spacing Usage</h2>
+    <div class="rule-grid">
+      <div class="rule-card rule-card--do">
+        <span class="rule-badge">Do</span>
+        <p>Use the spacing scale tokens for all padding, margin, and gap values. This keeps spatial rhythm consistent across all contexts.</p>
+      </div>
+      <div class="rule-card rule-card--dont">
+        <span class="rule-badge">Don't</span>
+        <p>Use arbitrary pixel values like <code>padding: 14px</code>. If the scale doesn't fit, reconsider the design — don't work around the system.</p>
+      </div>
+      <div class="rule-card rule-card--do">
+        <span class="rule-badge">Do</span>
+        <p>Use <code>--radius-pill</code> for badges, tags, and status indicators — it's visually distinct from the rectangular card language.</p>
+      </div>
+      <div class="rule-card rule-card--dont">
+        <span class="rule-badge">Don't</span>
+        <p>Mix radius values within a single component. A card should use the same radius on all four corners.</p>
+      </div>
+    </div>
+  </section>
+
+</div>
+</Base>
+
+<style is:global>
+.space-scale { display: flex; flex-direction: column; gap: 2px; }
+.space-row { display: flex; align-items: center; gap: var(--space-6); padding: var(--space-2) var(--space-4); border-radius: var(--radius-md); }
+.space-row:hover { background: var(--color-surface); }
+.space-meta { display: flex; gap: var(--space-4); align-items: baseline; min-width: 160px; }
+.space-meta code { font-family: var(--font-mono); font-size: var(--text-xs); color: var(--color-text-2); }
+.space-meta span { font-family: var(--font-mono); font-size: var(--text-2xs); color: var(--color-text-muted); }
+.space-bar-wrap { flex: 1; }
+.space-bar { height: 8px; background: var(--color-accent); border-radius: var(--radius-sm); min-width: 2px; }
+.grid-vis { display: flex; align-items: flex-end; gap: var(--space-4); padding: var(--space-8); background: var(--color-surface); border-radius: var(--radius-xl); border: 1px solid var(--color-border); }
+.grid-unit { background: var(--color-data-subtle); color: var(--color-data); font-family: var(--font-mono); font-size: var(--text-xs); display: flex; align-items: center; justify-content: center; border-radius: var(--radius-sm); }
+.g8  { width: 8px;  height: 8px; }
+.g16 { width: 16px; height: 16px; }
+.g24 { width: 24px; height: 24px; }
+.g32 { width: 32px; height: 32px; }
+.g48 { width: 48px; height: 48px; }
+.g64 { width: 64px; height: 64px; }
+.radius-demo { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: var(--space-4); }
+.radius-item { background: var(--color-surface); border: 1px solid var(--color-border); padding: var(--space-5); border-radius: var(--radius-lg); display: flex; flex-direction: column; gap: var(--space-2); }
+.radius-chip { width: 56px; height: 40px; background: var(--color-elevated); border: 2px solid var(--color-accent); margin-bottom: var(--space-2); }
+.radius-item code { font-family: var(--font-mono); font-size: var(--text-xs); color: var(--color-accent); }
+.radius-item span { font-size: var(--text-xs); color: var(--color-text-muted); line-height: 1.4; }
+.rule-grid { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-4); }
+@media (max-width: 600px) { .rule-grid { grid-template-columns: 1fr; } }
+</style>

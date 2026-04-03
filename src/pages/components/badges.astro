@@ -1,0 +1,276 @@
+---
+import Base from '../../layouts/Base.astro';
+---
+<Base title="Badges">
+
+<div class="doc-page">
+
+  <header class="page-header">
+    <span class="page-label">Components</span>
+    <h1 class="page-title">Badges &amp; Scorebug</h1>
+    <p class="page-subtitle">Status badges, category tags, signal pills, and the scorebug component. All use pill or md radius and map to semantic color tokens.</p>
+  </header>
+
+  <!-- BADGES -->
+  <section class="doc-section">
+    <span class="section-label">Variant</span>
+    <h2 class="section-title">Badges</h2>
+    <p class="section-body">Small inline status and category indicators. Three sizes: compact (default), standard, and large. Four semantic variants: neutral, accent, positive, negative.</p>
+
+    <div class="demo-stage">
+      <div class="badge-section-header">Neutral</div>
+      <div class="badge-row">
+        <span class="badge badge--sm badge--neutral">Small</span>
+        <span class="badge badge--neutral">Default</span>
+        <span class="badge badge--lg badge--neutral">Large</span>
+      </div>
+
+      <div class="badge-section-header">Accent</div>
+      <div class="badge-row">
+        <span class="badge badge--sm badge--accent">New</span>
+        <span class="badge badge--accent">Season 2024</span>
+        <span class="badge badge--lg badge--accent">Featured</span>
+      </div>
+
+      <div class="badge-section-header">Positive</div>
+      <div class="badge-row">
+        <span class="badge badge--sm badge--positive">↑ Hot</span>
+        <span class="badge badge--positive">Above avg</span>
+        <span class="badge badge--lg badge--positive">Career High</span>
+      </div>
+
+      <div class="badge-section-header">Negative</div>
+      <div class="badge-row">
+        <span class="badge badge--sm badge--negative">↓ Cold</span>
+        <span class="badge badge--negative">DL · 60-day</span>
+        <span class="badge badge--lg badge--negative">Below avg</span>
+      </div>
+
+      <div class="badge-section-header">Data</div>
+      <div class="badge-row">
+        <span class="badge badge--data">Statcast</span>
+        <span class="badge badge--data">MLB.com</span>
+        <span class="badge badge--data">FanGraphs</span>
+        <span class="badge badge--data">Baseball-Ref</span>
+      </div>
+
+      <div class="badge-section-header">Outline variants</div>
+      <div class="badge-row">
+        <span class="badge badge--outline-accent">All-Star</span>
+        <span class="badge badge--outline-positive">Gold Glove</span>
+        <span class="badge badge--outline-data">Statcast Elite</span>
+        <span class="badge badge--outline-neutral">Retired</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- POSITION TAGS -->
+  <section class="doc-section">
+    <span class="section-label">Variant</span>
+    <h2 class="section-title">Position Tags</h2>
+    <p class="section-body">Monospace positional labels. Square-ish pills with a subtle border, used inline next to player names.</p>
+
+    <div class="demo-stage">
+      <div class="badge-row">
+        <span class="pos-tag">C</span>
+        <span class="pos-tag">1B</span>
+        <span class="pos-tag">2B</span>
+        <span class="pos-tag">SS</span>
+        <span class="pos-tag">3B</span>
+        <span class="pos-tag">LF</span>
+        <span class="pos-tag">CF</span>
+        <span class="pos-tag">RF</span>
+        <span class="pos-tag">DH</span>
+        <span class="pos-tag">SP</span>
+        <span class="pos-tag">RP</span>
+        <span class="pos-tag">CL</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- SCOREBUG -->
+  <section class="doc-section">
+    <span class="section-label">Variant</span>
+    <h2 class="section-title">Scorebug</h2>
+    <p class="section-body">The game status display. Three states: live (pulse), final, and upcoming. Configurable with team abbreviations, score, inning, and extras (runners on base, outs).</p>
+
+    <div class="demo-stage">
+      <div class="scorebug-showcase">
+
+        <div class="sb-group">
+          <div class="sb-label">Live</div>
+          <div class="scorebug scorebug--live">
+            <div class="sb-team">
+              <span class="sb-abbr">NYM</span>
+              <span class="sb-score">4</span>
+            </div>
+            <div class="sb-divider"></div>
+            <div class="sb-team">
+              <span class="sb-abbr">ATL</span>
+              <span class="sb-score">2</span>
+            </div>
+            <div class="sb-info">
+              <span class="sb-live-dot"></span>
+              <span class="sb-inning">T7</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="sb-group">
+          <div class="sb-label">Final</div>
+          <div class="scorebug scorebug--final">
+            <div class="sb-team sb-team--winner">
+              <span class="sb-abbr">NYM</span>
+              <span class="sb-score">5</span>
+            </div>
+            <div class="sb-divider"></div>
+            <div class="sb-team">
+              <span class="sb-abbr">PHI</span>
+              <span class="sb-score">3</span>
+            </div>
+            <div class="sb-info">
+              <span class="sb-inning sb-inning--final">F</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="sb-group">
+          <div class="sb-label">Upcoming</div>
+          <div class="scorebug scorebug--upcoming">
+            <div class="sb-team">
+              <span class="sb-abbr">NYM</span>
+              <span class="sb-score">—</span>
+            </div>
+            <div class="sb-divider"></div>
+            <div class="sb-team">
+              <span class="sb-abbr">WSH</span>
+              <span class="sb-score">—</span>
+            </div>
+            <div class="sb-info">
+              <span class="sb-inning">7:10 PM</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="sb-group">
+          <div class="sb-label">With detail</div>
+          <div class="scorebug scorebug--live">
+            <div class="sb-team">
+              <span class="sb-abbr">NYM</span>
+              <span class="sb-score">7</span>
+            </div>
+            <div class="sb-divider"></div>
+            <div class="sb-team">
+              <span class="sb-abbr">ATL</span>
+              <span class="sb-score">6</span>
+            </div>
+            <div class="sb-info sb-info--detail">
+              <span class="sb-live-dot"></span>
+              <span class="sb-inning">B9</span>
+              <div class="sb-outs">
+                <span class="sb-out sb-out--on"></span>
+                <span class="sb-out sb-out--on"></span>
+                <span class="sb-out"></span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- STATE MATRIX -->
+  <section class="doc-section">
+    <span class="section-label">States</span>
+    <h2 class="section-title">Badge State Matrix</h2>
+
+    <table class="token-table state-matrix">
+      <thead>
+        <tr>
+          <th>Variant</th>
+          <th>Background</th>
+          <th>Text</th>
+          <th>Border</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>neutral</td><td><code>--color-elevated</code></td><td><code>--color-text-muted</code></td><td><code>--color-border</code></td></tr>
+        <tr><td>accent</td><td><code>color-mix(accent 15%)</code></td><td><code>--color-accent</code></td><td><code>--color-border-accent</code></td></tr>
+        <tr><td>positive</td><td><code>color-mix(positive 15%)</code></td><td><code>--color-positive</code></td><td>same tint</td></tr>
+        <tr><td>negative</td><td><code>color-mix(negative 15%)</code></td><td><code>--color-negative</code></td><td>same tint</td></tr>
+        <tr><td>data</td><td><code>color-mix(data 15%)</code></td><td><code>--color-data</code></td><td>same tint</td></tr>
+        <tr><td>outline-*</td><td>transparent</td><td>respective color</td><td>respective color</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- USAGE -->
+  <section class="doc-section">
+    <span class="section-label">Rules</span>
+    <h2 class="section-title">Badge Usage</h2>
+    <div class="rule-grid">
+      <div class="rule-card rule-card--do">
+        <span class="rule-badge">Do</span>
+        <p>Use <code>badge--positive</code> and <code>badge--negative</code> for performance signals — hot streaks, injury designations, trend indicators.</p>
+      </div>
+      <div class="rule-card rule-card--dont">
+        <span class="rule-badge">Don't</span>
+        <p>Use more than 2–3 badge variants in the same visual context. Multiple badge colors fight for attention and lose hierarchy.</p>
+      </div>
+      <div class="rule-card rule-card--do">
+        <span class="rule-badge">Do</span>
+        <p>Use outline variants for secondary or contextual labels — data sources, historical categories, league designations.</p>
+      </div>
+      <div class="rule-card rule-card--dont">
+        <span class="rule-badge">Don't</span>
+        <p>Use badges as decorative elements. Each badge should communicate a specific, necessary piece of information.</p>
+      </div>
+    </div>
+  </section>
+
+</div>
+</Base>
+
+<style is:global>
+.badge-section-header { font-family: var(--font-mono); font-size: var(--text-xs); color: var(--color-text-muted); text-transform: uppercase; letter-spacing: 0.08em; margin: var(--space-5) 0 var(--space-2); }
+.badge-section-header:first-child { margin-top: 0; }
+.badge-row { display: flex; flex-wrap: wrap; gap: var(--space-2); margin-bottom: var(--space-4); align-items: center; }
+.badge { font-family: var(--font-mono); font-size: var(--text-xs); padding: 4px 10px; border-radius: var(--radius-pill); border: 1px solid transparent; display: inline-flex; align-items: center; }
+.badge--sm { font-size: var(--text-2xs); padding: 2px 8px; }
+.badge--lg { font-size: var(--text-sm); padding: 6px 14px; }
+.badge--neutral { background: var(--color-elevated); color: var(--color-text-muted); border-color: var(--color-border); }
+.badge--accent { background: rgba(251,172,66,0.15); color: var(--color-accent); border-color: rgba(251,172,66,0.30); }
+.badge--positive { background: rgba(57,150,70,0.15); color: var(--color-positive); border-color: rgba(57,150,70,0.30); }
+.badge--negative { background: rgba(216,55,38,0.15); color: var(--color-negative); border-color: rgba(216,55,38,0.30); }
+.badge--data { background: rgba(0,144,214,0.15); color: var(--color-data); border-color: rgba(0,144,214,0.30); }
+.badge--outline-accent { background: transparent; color: var(--color-accent); border-color: var(--color-accent); }
+.badge--outline-positive { background: transparent; color: var(--color-positive); border-color: var(--color-positive); }
+.badge--outline-data { background: transparent; color: var(--color-data); border-color: var(--color-data); }
+.badge--outline-neutral { background: transparent; color: var(--color-text-muted); border-color: var(--color-border-strong); }
+.pos-tag { font-family: var(--font-mono); font-size: var(--text-xs); padding: 3px 8px; border: 1px solid var(--color-border); border-radius: var(--radius-md); color: var(--color-text-2); background: var(--color-elevated); min-width: 32px; text-align: center; }
+.scorebug-showcase { display: flex; flex-wrap: wrap; gap: var(--space-6); align-items: flex-start; }
+.sb-group { display: flex; flex-direction: column; gap: var(--space-2); }
+.sb-label { font-family: var(--font-mono); font-size: var(--text-xs); color: var(--color-text-muted); text-transform: uppercase; letter-spacing: 0.08em; }
+.scorebug { display: inline-flex; align-items: center; gap: 0; background: var(--color-elevated); border: 1px solid var(--color-border); border-radius: var(--radius-lg); overflow: hidden; }
+.sb-team { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: var(--space-3) var(--space-4); }
+.sb-team--winner .sb-score { color: var(--color-accent); }
+.sb-abbr { font-family: var(--font-mono); font-size: var(--text-xs); color: var(--color-text-muted); text-transform: uppercase; letter-spacing: 0.05em; }
+.sb-score { font-family: var(--font-mono); font-size: var(--text-2xl); font-weight: 300; color: var(--color-text); line-height: 1; }
+.sb-divider { width: 1px; background: var(--color-border); align-self: stretch; }
+.sb-info { padding: var(--space-2) var(--space-3); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; border-left: 1px solid var(--color-border); }
+.sb-info--detail { gap: 6px; }
+.sb-live-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--color-negative); animation: pulse-live 2s ease-in-out infinite; }
+.sb-inning { font-family: var(--font-mono); font-size: var(--text-xs); color: var(--color-text-muted); }
+.sb-inning--final { color: var(--color-text-muted); }
+.scorebug--live .sb-inning { color: var(--color-negative); }
+.scorebug--upcoming .sb-score { color: var(--color-text-muted); }
+.scorebug--upcoming .sb-inning { color: var(--color-accent); font-size: var(--text-2xs); }
+.sb-outs { display: flex; gap: 3px; }
+.sb-out { width: 6px; height: 6px; border-radius: 50%; border: 1px solid var(--color-border-strong); background: transparent; }
+.sb-out--on { background: var(--color-accent); border-color: var(--color-accent); }
+@keyframes pulse-live { 0%, 100% { opacity: 1; } 50% { opacity: 0.3; } }
+.rule-grid { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-4); }
+@media (max-width: 600px) { .rule-grid { grid-template-columns: 1fr; } }
+@media (prefers-reduced-motion: reduce) { .sb-live-dot { animation: none; } }
+</style>

@@ -1,0 +1,194 @@
+---
+import Base from '../../layouts/Base.astro';
+---
+<Base title="Editorial Slide">
+
+<div class="doc-page">
+
+  <header class="page-header">
+    <span class="page-label">Examples</span>
+    <h1 class="page-title">Editorial Slide</h1>
+    <p class="page-subtitle">A 16:9 presentation slide format. Combines headline lockup, hero stat, and supporting data in a broadcast-ready layout.</p>
+  </header>
+
+  <!-- THEME CONTROLS -->
+  <section class="doc-section">
+    <span class="section-label">Theme</span>
+    <h2 class="section-title">Slide Theme</h2>
+    <div class="stc-row">
+      <button class="stc-btn active" data-slide-theme="midnight-blueprint">Midnight Blueprint</button>
+      <button class="stc-btn" data-slide-theme="light-field">Light Field</button>
+      <button class="stc-btn" data-slide-theme="raw-light">Raw Light</button>
+    </div>
+  </section>
+
+  <!-- STAT SLIDE -->
+  <section class="doc-section">
+    <span class="section-label">Stat Slide</span>
+    <h2 class="section-title">Two-Column Stat Layout</h2>
+    <p class="section-body">Hero stat on the right, headline lockup on the left. Typography trio at work: Roboto Slab for display headline, Roboto Mono for data, Inter for supporting copy.</p>
+
+    <div class="slide-wrapper">
+      <div class="slide" id="editorial-slide" data-theme="midnight-blueprint">
+        <div class="slide-left">
+          <div class="slide-kicker">NYM · 2024 Season</div>
+          <div class="slide-headline">Francisco Lindor<br>Leads the League</div>
+          <div class="slide-deck">Shortstop, New York Mets. A career-high batting average fueled a playoff push and cemented his MVP candidacy.</div>
+          <div class="slide-byline">becker-ds · Editorial</div>
+        </div>
+        <div class="slide-right">
+          <div class="slide-stat-value">.342</div>
+          <div class="slide-stat-label">Batting Average</div>
+          <div class="slide-stat-context">League avg: .248</div>
+          <div class="slide-bars">
+            <div class="slide-bar-row">
+              <span class="slide-bar-name">AVG</span>
+              <div class="slide-bar-track"><div class="slide-bar-fill" style="width:91%"></div></div>
+              <span class="slide-bar-val">.342</span>
+            </div>
+            <div class="slide-bar-row">
+              <span class="slide-bar-name">OBP</span>
+              <div class="slide-bar-track"><div class="slide-bar-fill" style="width:83%"></div></div>
+              <span class="slide-bar-val">.412</span>
+            </div>
+            <div class="slide-bar-row">
+              <span class="slide-bar-name">SLG</span>
+              <div class="slide-bar-track"><div class="slide-bar-fill" style="width:74%"></div></div>
+              <span class="slide-bar-val">.558</span>
+            </div>
+            <div class="slide-bar-row">
+              <span class="slide-bar-name">OPS</span>
+              <div class="slide-bar-track"><div class="slide-bar-fill" style="width:79%"></div></div>
+              <span class="slide-bar-val">.970</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SCOREBOARD SLIDE -->
+  <section class="doc-section">
+    <span class="section-label">Scoreboard Slide</span>
+    <h2 class="section-title">Game Score Layout</h2>
+    <p class="section-body">A linescore-style slide for game recap or live context. Works across all three themes.</p>
+
+    <div class="slide-wrapper">
+      <div class="slide slide--score" id="score-slide" data-theme="midnight-blueprint">
+        <div class="score-header">
+          <span class="score-badge">FINAL · Game 162</span>
+          <span class="score-date">September 29, 2024</span>
+        </div>
+        <div class="score-teams">
+          <div class="score-team">
+            <div class="score-team-name">NYM</div>
+            <div class="score-team-city">New York Mets</div>
+          </div>
+          <div class="score-main">
+            <div class="score-runs home">7</div>
+            <div class="score-separator">–</div>
+            <div class="score-runs away">3</div>
+          </div>
+          <div class="score-team score-team--away">
+            <div class="score-team-name">ATL</div>
+            <div class="score-team-city">Atlanta Braves</div>
+          </div>
+        </div>
+        <div class="score-linescore">
+          <div class="ls-header">
+            <span class="ls-team-col"></span>
+            <span class="ls-inn">1</span><span class="ls-inn">2</span><span class="ls-inn">3</span>
+            <span class="ls-inn">4</span><span class="ls-inn">5</span><span class="ls-inn">6</span>
+            <span class="ls-inn">7</span><span class="ls-inn">8</span><span class="ls-inn">9</span>
+            <span class="ls-sep"></span>
+            <span class="ls-stat">R</span><span class="ls-stat">H</span><span class="ls-stat">E</span>
+          </div>
+          <div class="ls-row">
+            <span class="ls-team-col">NYM</span>
+            <span class="ls-inn">0</span><span class="ls-inn">2</span><span class="ls-inn">0</span>
+            <span class="ls-inn">1</span><span class="ls-inn">0</span><span class="ls-inn">3</span>
+            <span class="ls-inn">1</span><span class="ls-inn">0</span><span class="ls-inn">0</span>
+            <span class="ls-sep"></span>
+            <span class="ls-stat ls-stat--bold">7</span><span class="ls-stat">11</span><span class="ls-stat">1</span>
+          </div>
+          <div class="ls-row">
+            <span class="ls-team-col">ATL</span>
+            <span class="ls-inn">1</span><span class="ls-inn">0</span><span class="ls-inn">0</span>
+            <span class="ls-inn">0</span><span class="ls-inn">2</span><span class="ls-inn">0</span>
+            <span class="ls-inn">0</span><span class="ls-inn">0</span><span class="ls-inn">0</span>
+            <span class="ls-sep"></span>
+            <span class="ls-stat ls-stat--bold">3</span><span class="ls-stat">7</span><span class="ls-stat">2</span>
+          </div>
+        </div>
+        <div class="score-footer">
+          <span class="score-footer-item">W: Peterson (12-7)</span>
+          <span class="score-footer-item">L: Sale (14-10)</span>
+          <span class="score-footer-item">Sv: Díaz (31)</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</div>
+</Base>
+
+<script>
+document.querySelectorAll('[data-slide-theme]').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const theme = btn.getAttribute('data-slide-theme');
+    document.querySelectorAll('.slide').forEach(slide => {
+      if (theme) slide.setAttribute('data-theme', theme);
+    });
+    document.querySelectorAll('.stc-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+  });
+});
+</script>
+
+<style is:global>
+.stc-row { display: flex; gap: var(--space-2); flex-wrap: wrap; margin-bottom: var(--space-6); }
+.stc-btn { font-family: var(--font-mono); font-size: var(--text-xs); padding: var(--space-2) var(--space-4); background: transparent; border: 1px solid var(--color-border); border-radius: var(--radius-md); color: var(--color-text-muted); cursor: pointer; transition: all 0.15s; }
+.stc-btn:hover, .stc-btn.active { border-color: var(--color-accent); color: var(--color-accent); background: rgba(251,172,66,0.10); }
+.slide-wrapper { border: 1px solid var(--color-border); border-radius: var(--radius-xl); overflow: hidden; }
+.slide { aspect-ratio: 16 / 9; display: flex; gap: 0; background: var(--color-bg); overflow: hidden; }
+.slide-left { flex: 1; padding: 6% 6% 6% 7%; display: flex; flex-direction: column; justify-content: center; border-right: 1px solid var(--color-border); }
+.slide-kicker { font-family: var(--font-mono); font-size: clamp(8px, 1.2vw, 14px); color: var(--color-accent); text-transform: uppercase; letter-spacing: 0.12em; margin-bottom: 2%; }
+.slide-headline { font-family: var(--font-headline); font-size: clamp(16px, 3.5vw, 48px); font-weight: 900; color: var(--color-text); line-height: 1.1; margin-bottom: 4%; }
+.slide-deck { font-family: var(--font-body); font-size: clamp(8px, 1.2vw, 14px); color: var(--color-text-2); line-height: 1.6; max-width: 90%; margin-bottom: auto; }
+.slide-byline { font-family: var(--font-mono); font-size: clamp(7px, 0.9vw, 11px); color: var(--color-text-muted); text-transform: uppercase; letter-spacing: 0.08em; margin-top: 4%; }
+.slide-right { width: 42%; padding: 5% 6%; display: flex; flex-direction: column; justify-content: center; background: var(--color-surface); }
+.slide-stat-value { font-family: var(--font-mono); font-size: clamp(28px, 6vw, 80px); font-weight: 300; color: var(--color-data); line-height: 1; }
+.slide-stat-label { font-family: var(--font-mono); font-size: clamp(8px, 1.1vw, 13px); color: var(--color-text-muted); text-transform: uppercase; letter-spacing: 0.1em; margin-top: 1%; }
+.slide-stat-context { font-family: var(--font-body); font-size: clamp(7px, 0.9vw, 11px); color: var(--color-text-muted); margin-bottom: 4%; }
+.slide-bars { display: flex; flex-direction: column; gap: 3%; }
+.slide-bar-row { display: flex; align-items: center; gap: 3%; }
+.slide-bar-name { font-family: var(--font-mono); font-size: clamp(7px, 0.9vw, 10px); color: var(--color-text-muted); width: 18%; text-align: right; }
+.slide-bar-track { flex: 1; height: 4px; background: var(--color-elevated); border-radius: 2px; overflow: hidden; }
+.slide-bar-fill { height: 100%; background: var(--color-data); border-radius: 2px; }
+.slide-bar-val { font-family: var(--font-mono); font-size: clamp(7px, 0.9vw, 10px); color: var(--color-text-2); width: 18%; }
+
+/* Score slide */
+.slide--score { flex-direction: column; justify-content: center; align-items: stretch; padding: 4% 8%; gap: 3%; }
+.score-header { display: flex; justify-content: space-between; align-items: center; }
+.score-badge { font-family: var(--font-mono); font-size: clamp(7px, 1vw, 12px); color: var(--color-accent); text-transform: uppercase; letter-spacing: 0.1em; }
+.score-date { font-family: var(--font-mono); font-size: clamp(7px, 0.9vw, 11px); color: var(--color-text-muted); }
+.score-teams { display: flex; align-items: center; justify-content: center; gap: 4%; }
+.score-team { text-align: left; }
+.score-team--away { text-align: right; }
+.score-team-name { font-family: var(--font-headline); font-size: clamp(18px, 4vw, 56px); font-weight: 900; color: var(--color-text); line-height: 1; }
+.score-team-city { font-family: var(--font-body); font-size: clamp(7px, 0.9vw, 12px); color: var(--color-text-muted); }
+.score-main { display: flex; align-items: center; gap: 2%; text-align: center; }
+.score-runs { font-family: var(--font-mono); font-size: clamp(32px, 7vw, 96px); font-weight: 300; color: var(--color-data); line-height: 1; }
+.score-separator { font-family: var(--font-mono); font-size: clamp(16px, 3vw, 40px); color: var(--color-text-muted); }
+.score-linescore { font-family: var(--font-mono); font-size: clamp(7px, 0.9vw, 11px); border: 1px solid var(--color-border); border-radius: var(--radius-md); overflow: hidden; }
+.ls-header, .ls-row { display: flex; align-items: center; }
+.ls-header { background: var(--color-surface); color: var(--color-text-muted); }
+.ls-row { color: var(--color-text-2); border-top: 1px solid var(--color-border); }
+.ls-team-col { width: 10%; padding: 1% 2%; font-weight: 600; color: var(--color-text); }
+.ls-inn { flex: 1; text-align: center; padding: 1% 0; }
+.ls-sep { width: 1px; background: var(--color-border); align-self: stretch; margin: 0 1%; }
+.ls-stat { width: 6%; text-align: center; padding: 1% 0; }
+.ls-stat--bold { font-weight: 700; color: var(--color-text); }
+.score-footer { display: flex; gap: 4%; }
+.score-footer-item { font-family: var(--font-mono); font-size: clamp(7px, 0.8vw, 10px); color: var(--color-text-muted); }
+</style>

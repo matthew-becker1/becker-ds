@@ -1,0 +1,224 @@
+---
+import Base from '../../layouts/Base.astro';
+---
+<Base title="Themes">
+
+<div class="doc-page">
+
+  <header class="page-header">
+    <span class="page-label">Foundations</span>
+    <h1 class="page-title">Themes</h1>
+    <p class="page-subtitle">Three editorial moods, not binary light/dark. Apply themes globally with a <code>data-theme</code> attribute on <code>&lt;html&gt;</code>, or scope a specific mood to a single component.</p>
+  </header>
+
+  <!-- HOW THEMING WORKS -->
+  <section class="doc-section">
+    <span class="section-label">Architecture</span>
+    <h2 class="section-title">How It Works</h2>
+    <p class="section-body">The token system has three tiers. Themes sit in the middle — they're named palettes that map primitive values to theme-specific slots. Semantic tokens alias into these. Components never reference primitives directly.</p>
+
+    <div class="tier-diagram">
+      <div class="tier">
+        <div class="tier-badge">01</div>
+        <div class="tier-content">
+          <div class="tier-name">Primitives</div>
+          <div class="tier-desc">Raw hex values. <code>#FBAC42</code>, <code>#0D1B2A</code>. Never used directly in design.</div>
+          <div class="tier-example"><code>--primitive-orange-gold: #FBAC42</code></div>
+        </div>
+      </div>
+      <div class="tier-arrow">↓</div>
+      <div class="tier">
+        <div class="tier-badge">02</div>
+        <div class="tier-content">
+          <div class="tier-name">Themes</div>
+          <div class="tier-desc">Named palettes. Each theme assigns primitives to its own color slots. One mode per theme.</div>
+          <div class="tier-example"><code>[data-theme="midnight-blueprint"] &#123; --theme-accent: #FBAC42; &#125;</code></div>
+        </div>
+      </div>
+      <div class="tier-arrow">↓</div>
+      <div class="tier">
+        <div class="tier-badge">03</div>
+        <div class="tier-content">
+          <div class="tier-name">Semantic</div>
+          <div class="tier-desc">Role-based tokens. Components use these. They shift automatically with theme.</div>
+          <div class="tier-example"><code>--color-accent: var(&#45;&#45;theme-accent)</code></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- THEME DEEP DIVE -->
+  <section class="doc-section">
+    <span class="section-label">Midnight Blueprint</span>
+    <h2 class="section-title">Deep Navy · Gold · Electric Cyan</h2>
+
+    <div class="theme-deep" data-theme="midnight-blueprint">
+      <div class="theme-deep-hero">
+        <div class="theme-deep-stat" style="font-family:var(--font-mono); font-size:var(--text-5xl); font-weight:300; color:var(--color-data); line-height:1">.342</div>
+        <div style="font-family:var(--font-mono); font-size:var(--text-xs); color:var(--color-text-muted); letter-spacing:0.1em; text-transform:uppercase; margin-top:8px">BATTING AVG · NYM 2024</div>
+        <div style="font-family:var(--font-headline); font-size:var(--text-3xl); font-weight:700; color:var(--color-accent); margin-top:16px">Midnight Blueprint</div>
+        <div style="font-family:var(--font-body); font-size:var(--text-sm); color:var(--color-text-2); margin-top:8px; max-width:420px; line-height:1.6">Night game broadcast. Blueprint technical confidence. The home base of the system — deep navy absorbs light and makes data glow.</div>
+      </div>
+      <div class="theme-deep-swatches">
+        <div class="ds"><div class="ds-chip" style="background:#0D1B2A"></div><span>bg</span></div>
+        <div class="ds"><div class="ds-chip" style="background:#1C3248"></div><span>surface</span></div>
+        <div class="ds"><div class="ds-chip" style="background:#2A4A65"></div><span>elevated</span></div>
+        <div class="ds"><div class="ds-chip" style="background:#FBAC42"></div><span>accent</span></div>
+        <div class="ds"><div class="ds-chip" style="background:#0090D6"></div><span>data</span></div>
+        <div class="ds"><div class="ds-chip" style="background:#F5F0E8"></div><span>text</span></div>
+        <div class="ds"><div class="ds-chip" style="background:#399646"></div><span>positive</span></div>
+        <div class="ds"><div class="ds-chip" style="background:#D83726"></div><span>negative</span></div>
+      </div>
+    </div>
+
+    <div class="theme-when">
+      <h3 class="when-title">When to use</h3>
+      <ul class="when-list">
+        <li>Default for any sports data dashboard or broadcast-style visualization</li>
+        <li>Dark-context editorial pages where data needs to glow</li>
+        <li>Slide decks, presentations, fullscreen installations</li>
+        <li>Any work referencing night games, stadium scoreboards, broadcast graphics</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="doc-section">
+    <span class="section-label">Light Field</span>
+    <h2 class="section-title">Vintage Cream · Burnt Orange · Deep Blue</h2>
+
+    <div class="theme-deep" data-theme="light-field">
+      <div class="theme-deep-hero">
+        <div class="theme-deep-stat" style="font-family:var(--font-mono); font-size:var(--text-5xl); font-weight:300; color:var(--color-data); line-height:1">.342</div>
+        <div style="font-family:var(--font-mono); font-size:var(--text-xs); color:var(--color-text-muted); letter-spacing:0.1em; text-transform:uppercase; margin-top:8px">BATTING AVG · NYM 2024</div>
+        <div style="font-family:var(--font-headline); font-size:var(--text-3xl); font-weight:700; color:var(--color-accent); margin-top:16px">Light Field</div>
+        <div style="font-family:var(--font-body); font-size:var(--text-sm); color:var(--color-text-2); margin-top:8px; max-width:420px; line-height:1.6">Archival newspaper, afternoon game energy. Vintage cream backgrounds evoke worn newsprint. Burnt orange carries the warmth of a scoreboard at noon.</div>
+      </div>
+      <div class="theme-deep-swatches">
+        <div class="ds"><div class="ds-chip" style="background:#F5F0E8; border:1px solid #D5DFE5"></div><span>bg</span></div>
+        <div class="ds"><div class="ds-chip" style="background:#E8E0D0"></div><span>surface</span></div>
+        <div class="ds"><div class="ds-chip" style="background:#FFFFFF; border:1px solid #D5DFE5"></div><span>elevated</span></div>
+        <div class="ds"><div class="ds-chip" style="background:#C96A1A"></div><span>accent</span></div>
+        <div class="ds"><div class="ds-chip" style="background:#005581"></div><span>data</span></div>
+        <div class="ds"><div class="ds-chip" style="background:#11212B"></div><span>text</span></div>
+        <div class="ds"><div class="ds-chip" style="background:#2A7D39"></div><span>positive</span></div>
+        <div class="ds"><div class="ds-chip" style="background:#992313"></div><span>negative</span></div>
+      </div>
+    </div>
+
+    <div class="theme-when">
+      <h3 class="when-title">When to use</h3>
+      <ul class="when-list">
+        <li>Print-like editorial layouts — box scores, longform analysis</li>
+        <li>Archival or retrospective content — historical stats, season recaps</li>
+        <li>Projects that reference newspaper, program book, or scorecard aesthetics</li>
+        <li>Contexts where you want the warmth of print without the weight of the dark theme</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="doc-section">
+    <span class="section-label">Raw Light</span>
+    <h2 class="section-title">Clinical White · Maximum Contrast · Orange Accent</h2>
+
+    <div class="theme-deep" data-theme="raw-light">
+      <div class="theme-deep-hero">
+        <div class="theme-deep-stat" style="font-family:var(--font-mono); font-size:var(--text-5xl); font-weight:300; color:var(--color-data); line-height:1">.342</div>
+        <div style="font-family:var(--font-mono); font-size:var(--text-xs); color:var(--color-text-muted); letter-spacing:0.1em; text-transform:uppercase; margin-top:8px">BATTING AVG · NYM 2024</div>
+        <div style="font-family:var(--font-headline); font-size:var(--text-3xl); font-weight:700; color:var(--color-accent); margin-top:16px">Raw Light</div>
+        <div style="font-family:var(--font-body); font-size:var(--text-sm); color:var(--color-text-2); margin-top:8px; max-width:420px; line-height:1.6">Utility-first, high-contrast, research-grade. White backgrounds eliminate visual noise. Maximum legibility for data-dense contexts where readability trumps aesthetics.</div>
+      </div>
+      <div class="theme-deep-swatches">
+        <div class="ds"><div class="ds-chip" style="background:#FFFFFF; border:1px solid #D5DFE5"></div><span>bg</span></div>
+        <div class="ds"><div class="ds-chip" style="background:#F7FAFB"></div><span>surface</span></div>
+        <div class="ds"><div class="ds-chip" style="background:#EDF2F5"></div><span>elevated</span></div>
+        <div class="ds"><div class="ds-chip" style="background:#C96A1A"></div><span>accent</span></div>
+        <div class="ds"><div class="ds-chip" style="background:#005581"></div><span>data</span></div>
+        <div class="ds"><div class="ds-chip" style="background:#0D0F12"></div><span>text</span></div>
+        <div class="ds"><div class="ds-chip" style="background:#2A7D39"></div><span>positive</span></div>
+        <div class="ds"><div class="ds-chip" style="background:#992313"></div><span>negative</span></div>
+      </div>
+    </div>
+
+    <div class="theme-when">
+      <h3 class="when-title">When to use</h3>
+      <ul class="when-list">
+        <li>Data tables, spreadsheet-style reports, reference documents</li>
+        <li>Accessibility-critical contexts requiring maximum contrast</li>
+        <li>Embed contexts where the design should recede and let data lead</li>
+        <li>Print output — white background reduces ink, maximizes legibility</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- APPLYING THEMES -->
+  <section class="doc-section">
+    <span class="section-label">Implementation</span>
+    <h2 class="section-title">Applying Themes</h2>
+
+    <div class="code-group">
+      <div class="code-block-label">Global theme (HTML)</div>
+      <pre class="spec-box"><code>&lt;html data-theme="midnight-blueprint"&gt;</code></pre>
+
+      <div class="code-block-label" style="margin-top:var(--space-4)">Scoped theme (component)</div>
+      <pre class="spec-box"><code>&lt;div data-theme="light-field"&gt;
+  &lt;!-- this section renders as Light Field --&gt;
+  &lt;!-- regardless of the page theme      --&gt;
+&lt;/div&gt;</code></pre>
+
+      <div class="code-block-label" style="margin-top:var(--space-4)">JavaScript theme switch</div>
+      <pre class="spec-box"><code>document.documentElement.setAttribute('data-theme', 'midnight-blueprint');
+localStorage.setItem('becker-ds-theme', 'midnight-blueprint');</code></pre>
+    </div>
+  </section>
+
+  <!-- SCOPED THEMING -->
+  <section class="doc-section">
+    <span class="section-label">Scoped Themes</span>
+    <h2 class="section-title">Mixing Themes on a Page</h2>
+    <p class="section-body">Because themes are applied via CSS attribute selectors, any element can carry its own theme. This enables high-contrast hero sections, dark sidebars within light layouts, or a print-ready data panel within a dark visualization.</p>
+
+    <div class="scope-demo">
+      <div class="scope-page" data-theme="light-field">
+        <div class="scope-label">Page: Light Field</div>
+        <div class="scope-body">
+          <p style="font-family:var(--font-body); font-size:var(--text-sm); color:var(--color-text-2)">The page reads as Light Field — cream background, warm tones.</p>
+        </div>
+        <div class="scope-inset" data-theme="midnight-blueprint">
+          <div class="scope-label" style="color:var(--color-text-muted)">Scoped: Midnight Blueprint</div>
+          <div style="font-family:var(--font-mono); font-size:var(--text-2xl); color:var(--color-data); margin-top:8px">.342</div>
+          <div style="font-family:var(--font-body); font-size:var(--text-xs); color:var(--color-text-2)">This panel is Midnight Blueprint inside a Light Field page.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</div>
+</Base>
+
+<style is:global>
+.tier-diagram { display: flex; flex-direction: column; gap: 0; max-width: 560px; }
+.tier { display: flex; gap: var(--space-4); align-items: flex-start; background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius-lg); padding: var(--space-5); }
+.tier-arrow { text-align: center; padding: var(--space-2) 0; color: var(--color-text-muted); font-size: var(--text-xl); }
+.tier-badge { font-family: var(--font-mono); font-size: var(--text-xs); color: var(--color-accent); background: rgba(251,172,66,0.15); width: 28px; height: 28px; border-radius: var(--radius-md); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.tier-content { flex: 1; }
+.tier-name { font-family: var(--font-headline); font-size: var(--text-md); font-weight: 700; color: var(--color-text); margin-bottom: 4px; }
+.tier-desc { font-size: var(--text-sm); color: var(--color-text-2); margin-bottom: 8px; line-height: 1.5; }
+.tier-example { font-family: var(--font-mono); font-size: var(--text-xs); color: var(--color-text-muted); background: var(--color-elevated); padding: 6px 10px; border-radius: var(--radius-md); }
+.theme-deep { border: 1px solid var(--color-border); border-radius: var(--radius-xl); overflow: hidden; margin-bottom: var(--space-6); }
+.theme-deep-hero { padding: var(--space-8); background: var(--color-bg); }
+.theme-deep-swatches { display: flex; gap: 0; padding: var(--space-4) var(--space-8); background: var(--color-surface); border-top: 1px solid var(--color-border); }
+.ds { display: flex; flex-direction: column; align-items: center; gap: 6px; flex: 1; padding: var(--space-2); }
+.ds-chip { width: 100%; height: 28px; border-radius: var(--radius-sm); }
+.ds span { font-family: var(--font-mono); font-size: var(--text-2xs); color: var(--color-text-muted); }
+.theme-when { background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius-lg); padding: var(--space-5); }
+.when-title { font-family: var(--font-headline); font-size: var(--text-sm); font-weight: 700; color: var(--color-text-2); margin: 0 0 var(--space-3); text-transform: uppercase; letter-spacing: 0.08em; }
+.when-list { margin: 0; padding-left: var(--space-5); }
+.when-list li { font-size: var(--text-sm); color: var(--color-text-2); line-height: 1.6; margin-bottom: 4px; }
+.code-group { display: flex; flex-direction: column; }
+.code-block-label { font-family: var(--font-mono); font-size: var(--text-xs); color: var(--color-text-muted); margin-bottom: 6px; }
+.scope-demo { background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius-xl); padding: var(--space-4); }
+.scope-page { padding: var(--space-6); border-radius: var(--radius-lg); background: var(--color-bg); }
+.scope-label { font-family: var(--font-mono); font-size: var(--text-xs); color: var(--color-text-muted); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: var(--space-4); }
+.scope-body { margin-bottom: var(--space-4); }
+.scope-inset { background: var(--color-surface); border: 1px solid var(--color-border); padding: var(--space-5); border-radius: var(--radius-lg); }
+</style>
